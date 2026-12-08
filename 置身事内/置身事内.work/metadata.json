@@ -1,0 +1,148 @@
+{
+  "source_file": "D:\\Book\\history&&eco\\置身事内：中国政府与经济发展 (兰小欢).epub",
+  "filename": "置身事内：中国政府与经济发展 (兰小欢).epub",
+  "format": "epub",
+  "extraction_method": "ebooklib",
+  "extraction_mode": "text",
+  "file_size_mb": 2.09,
+  "pages": 62,
+  "chars": 207567,
+  "words": 4183,
+  "estimated_tokens": 125798,
+  "estimated_tokens_human": "~125K",
+  "images_dropped": 30,
+  "workdir": "D:\\Book\\history&&eco\\置身事内.work",
+  "output_text": "D:\\Book\\history&&eco\\置身事内.work\\full_text.txt",
+  "total_sources": 1,
+  "sources": [
+    {
+      "source_file": "D:\\Book\\history&&eco\\置身事内：中国政府与经济发展 (兰小欢).epub",
+      "filename": "置身事内：中国政府与经济发展 (兰小欢).epub",
+      "format": "epub",
+      "extraction_method": "ebooklib",
+      "fallback_reason": null,
+      "file_size_mb": 2.09,
+      "sha256": "34ae549020b9662fe9117cbba3311fed354d11232657b330cfe5c99eb6153b26",
+      "pages": 62,
+      "pages_label": "spine_items",
+      "chars": 207315,
+      "words": 4175,
+      "estimated_tokens": 125764,
+      "images_dropped": 30,
+      "chapters_detected": 8,
+      "chapters_method": "numeric",
+      "chapter_headings_sample": [
+        "第一章　地方政府的权力与事务",
+        "第一节　政府治理的特点",
+        "第二节　外部性与规模经济",
+        "第三节　复杂信息",
+        "第四节　激励相容",
+        "第五节　招商引资",
+        "第二章　财税与政府行为",
+        "第一节　分税制改革",
+        "第二节　土地财政",
+        "第三节　纵向不平衡与横向不平衡"
+      ],
+      "chapter_titles": [
+        "第一节　地区间竞争",
+        "第二节　政府的发展与转型",
+        "第三节　发展目标与发展过程",
+        "第四节　化解债务风险",
+        "第五章　城市化与不平衡",
+        "第六章　债务与风险",
+        "第七章　国内国际失衡",
+        "第八章　总结：政府与经济发展"
+      ],
+      "chapter_ranges": [
+        {
+          "title": "第一节　地区间竞争",
+          "start_line": 90,
+          "end_line": 90
+        },
+        {
+          "title": "第二节　政府的发展与转型",
+          "start_line": 91,
+          "end_line": 91
+        },
+        {
+          "title": "第三节　发展目标与发展过程",
+          "start_line": 92,
+          "end_line": 1149
+        },
+        {
+          "title": "第四节　化解债务风险",
+          "start_line": 1150,
+          "end_line": 1242
+        },
+        {
+          "title": "第七章　国内国际失衡",
+          "start_line": 1243,
+          "end_line": 1394
+        },
+        {
+          "title": "第八章　总结：政府与经济发展",
+          "start_line": 1395,
+          "end_line": 1777
+        }
+      ],
+      "has_toc": true
+    }
+  ],
+  "chapters_detected": 8,
+  "chapters_method": "numeric",
+  "chapter_headings_sample": [
+    "第一章　地方政府的权力与事务",
+    "第一节　政府治理的特点",
+    "第二节　外部性与规模经济",
+    "第三节　复杂信息",
+    "第四节　激励相容",
+    "第五节　招商引资",
+    "第二章　财税与政府行为",
+    "第一节　分税制改革",
+    "第二节　土地财政",
+    "第三节　纵向不平衡与横向不平衡"
+  ],
+  "has_toc": true,
+  "chapter_titles": [
+    "第一节　地区间竞争",
+    "第二节　政府的发展与转型",
+    "第三节　发展目标与发展过程",
+    "第四节　化解债务风险",
+    "第五章　城市化与不平衡",
+    "第六章　债务与风险",
+    "第七章　国内国际失衡",
+    "第八章　总结：政府与经济发展"
+  ],
+  "chapter_ranges": [
+    {
+      "title": "第一节　地区间竞争",
+      "start_line": 94,
+      "end_line": 94
+    },
+    {
+      "title": "第二节　政府的发展与转型",
+      "start_line": 95,
+      "end_line": 95
+    },
+    {
+      "title": "第三节　发展目标与发展过程",
+      "start_line": 96,
+      "end_line": 1153
+    },
+    {
+      "title": "第四节　化解债务风险",
+      "start_line": 1154,
+      "end_line": 1246
+    },
+    {
+      "title": "第七章　国内国际失衡",
+      "start_line": 1247,
+      "end_line": 1398
+    },
+    {
+      "title": "第八章　总结：政府与经济发展",
+      "start_line": 1399,
+      "end_line": 1781
+    }
+  ]
+}

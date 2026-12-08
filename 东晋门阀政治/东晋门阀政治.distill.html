@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>东晋门阀政治 · 蒸馏笔记</title>
+<style>
+:root{
+  --ink:#1c1a17; --ink2:#3f3a33; --muted:#7d7568; --line:#e2dbcf;
+  --paper:#f7f3ea; --card:#fffdf8;
+  --ok:#3f6b4f; --part:#a1742a; --no:#9c4632;
+  --accent:#5a4a38;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:17px/1.85 "Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;opacity:.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px 96px}
+
+/* 封面 */
+.cover{
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  padding:96px 0 68px;
+  background:linear-gradient(160deg,#211d18,#3a3128 60%,#4a3d2e);
+  color:#f4ecdd; position:relative; overflow:hidden;
+}
+.cover-in{max-width:760px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.cover:after{
+  content:"";position:absolute;right:-80px;top:-60px;width:320px;height:320px;
+  border:1px solid rgba(244,236,221,.16);border-radius:50%;
+}
+.cover .kicker{
+  font:600 12px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:.34em;text-transform:uppercase;color:#c9b48d;margin-bottom:26px;
+}
+.cover h1{
+  font-size:44px;line-height:1.24;margin:0 0 18px;font-weight:600;letter-spacing:.04em;
+  max-width:640px;
+}
+.cover .by{font:400 15px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;color:#cbbfa8;letter-spacing:.08em}
+.cover .formula{
+  margin-top:34px;padding-top:20px;border-top:1px solid rgba(244,236,221,.2);
+  font:400 15px/1.9 "PingFang SC","Microsoft YaHei",sans-serif;color:#e4d6bd;max-width:660px;
+}
+.cover .stamp{
+  margin-top:30px;font:400 12px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;
+  color:#9d907a;letter-spacing:.14em;
+}
+
+/* 目录 */
+nav.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:22px 26px;margin-bottom:56px;
+  font:400 14px/2 "PingFang SC","Microsoft YaHei",sans-serif;
+}
+nav.toc b{display:block;font:600 12px/1.6 "PingFang SC",sans-serif;letter-spacing:.2em;color:var(--muted);margin-bottom:10px}
+nav.toc a{color:var(--ink2);text-decoration:none;margin-right:18px;white-space:nowrap;border-bottom:1px solid transparent}
+nav.toc a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.tocch{margin-top:12px;padding-top:12px;border-top:1px dashed #e6ddc9;font:400 13px/2 "PingFang SC","Microsoft YaHei",sans-serif}
+.tocch a{color:#5f574b;text-decoration:none;margin-right:16px;white-space:nowrap;border-bottom:1px solid transparent}
+.tocch a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* 区块 */
+.sec{margin:0 0 72px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin:0 0 26px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sechead .num{font:600 12px/1 "PingFang SC",sans-serif;color:var(--muted);letter-spacing:.2em}
+.sechead h2{font-size:23px;margin:0;font-weight:600;letter-spacing:.03em}
+.sechead .dek{margin:0 0 0 auto;font:400 12.5px/1.6 "PingFang SC",sans-serif;color:var(--muted);text-align:right}
+
+/* 正文 */
+.body p{margin:0 0 .95em;text-align:justify;text-justify:inter-ideograph;line-break:strict;word-break:normal;hanging-punctuation:allow-end}
+.body h2{
+  font-size:20px;font-weight:600;margin:2.2em 0 .7em;letter-spacing:.02em;
+  color:var(--ink);padding-bottom:8px;border-bottom:1px solid #eee6d8;
+}
+.body h2:first-child{margin-top:0}
+.body h3{
+  font-size:18px;margin:2em 0 .7em;font-weight:600;color:var(--ink);
+  padding-left:11px;border-left:3px solid var(--accent);
+}
+.body h4{font-size:16px;margin:1.5em 0 .5em;color:var(--ink2);font-weight:600}
+.body strong{font-weight:600;color:#151310}
+.body a{color:var(--accent);text-decoration:none;border-bottom:1px solid #d8cbb4;white-space:nowrap}
+.body code{font:13px/1.6 "SFMono-Regular",Consolas,monospace;background:#efe8da;padding:1px 5px;border-radius:3px}
+.body ul,.body ol{margin:0 0 1em;padding-left:1.3em}
+.body li{margin:.3em 0}
+.body blockquote{
+  margin:1.4em 0;padding:14px 20px;background:#f0e9db;border-left:3px solid #c8b795;
+  color:var(--ink2);font-size:16px;border-radius:0 4px 4px 0;
+}
+.body hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+
+/* 表格 */
+.tw{overflow-x:auto;margin:1.3em 0}
+table{border-collapse:collapse;width:100%;font:400 14.5px/1.7 "PingFang SC","Microsoft YaHei",sans-serif}
+th{
+  text-align:left;padding:9px 12px;background:#efe8da;color:var(--ink2);
+  font-weight:600;font-size:13px;letter-spacing:.04em;border-bottom:1px solid #ddd2bd;
+}
+td{padding:10px 12px;border-bottom:1px solid #eee6d8;vertical-align:top}
+tr:hover td{background:#fbf7ee}
+td.st{white-space:nowrap}
+
+/* 徽章 */
+.chip{
+  display:inline-block;padding:1px 9px;border-radius:11px;font-size:12.5px;line-height:1.8;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap;
+}
+.chip.ok{color:var(--ok);background:#e6efe6;border:1px solid #c6dbcb}
+.chip.part{color:var(--part);background:#f6ecd8;border:1px solid #e4d0a8}
+.chip.no{color:var(--no);background:#f6e3de;border:1px solid #e2c0b6}
+.ev{
+  display:inline-block;min-width:1.5em;text-align:center;margin-left:2px;
+  font:400 10.5px/1.6 "PingFang SC",sans-serif;padding:0 3px;border-radius:3px;vertical-align:1px;
+}
+.ev.e1{color:#3f6b4f;border:1px solid #bdd2c2}
+.ev.e2{color:#7d6b45;border:1px solid #d8c9a5}
+.ev.e3{color:#5b6270;border:1px solid #c6ccd6}
+.star{color:#b98c3a;font-size:12px}
+
+/* 章节卡 */
+.chapter{
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:4px;padding:30px 32px 26px;margin:0 0 34px;
+}
+.chapter .ctitle{
+  display:flex;align-items:baseline;gap:12px;font-size:20px;font-weight:600;
+  margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid #eee6d8;letter-spacing:.02em;
+}
+.chapter .cnum{font:600 12px/1 "PingFang SC",sans-serif;color:var(--muted);letter-spacing:.18em}
+.wtag{
+  margin:-10px 0 20px;font:400 11.5px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;
+  color:#9a8c74;letter-spacing:.14em;text-transform:uppercase;
+}
+
+/* 契约卡 */
+.contract{background:#f1ebdd;border:1px solid #e0d4bc;border-radius:5px;padding:8px 24px 18px}
+.contract table{font-size:14px}
+.contract th{background:transparent;border-bottom:1px solid #d8c9ad;color:#6d5f49}
+.contract td:first-child{width:1%;white-space:nowrap;color:#6d5f49;font-size:13px;letter-spacing:.04em}
+
+/* 自测折叠 */
+details.ans{
+  margin:.9em 0 1.2em;padding-left:0;
+}
+details.ans summary{
+  display:inline-block;cursor:pointer;
+  font:400 12.5px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;color:#7d6234;
+  background:#f3ebda;border:1px solid #e2d3b6;border-radius:13px;
+  padding:2px 12px;list-style:none;letter-spacing:.06em;transition:.15s;
+}
+details.ans summary:hover{background:#eee2c9}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary:after{content:"　展开";font-size:11px;color:#a08a5f}
+details.ans[open] summary:after{content:"　收起"}
+details.ans .a{font-size:15.5px;color:var(--ink2);padding:8px 0 0 14px;border-left:2px solid #d8c9ad;margin-top:8px}
+
+/* 页脚 */
+footer{
+  border-top:1px solid var(--line);margin-top:40px;padding-top:22px;
+  font:400 12.5px/1.9 "PingFang SC",sans-serif;color:var(--muted);
+}
+/* 悬浮导航：读到中段也能一步回目录、换章 */
+#jump{position:fixed;right:24px;bottom:24px;z-index:80;display:none;flex-direction:column;align-items:flex-end;gap:9px}
+#jump.on{display:flex}
+#jump .panel{
+  display:none;max-height:min(56vh,430px);overflow:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:9px 6px;box-shadow:0 10px 30px rgba(60,48,32,.14);min-width:200px;
+  font:400 13.5px/1.95 "PingFang SC","Microsoft YaHei",sans-serif;
+}
+#jump.open .panel{display:block}
+#jump .panel .ph{
+  font:600 11px/1.6 "PingFang SC",sans-serif;letter-spacing:.2em;color:var(--muted);
+  padding:0 12px 6px;
+}
+#jump .panel a{
+  display:block;color:var(--ink2);text-decoration:none;padding:2px 12px;
+  border-left:2px solid transparent;white-space:nowrap;
+}
+#jump .panel a:hover{background:#f3ebda;color:var(--accent)}
+#jump .panel a.cur{color:var(--accent);border-left-color:var(--accent);background:#f7f1e3}
+#jump button:focus-visible,#jump .panel a:focus-visible{outline:2px solid #c9b48d;outline-offset:2px}
+.chapter,.sec{scroll-margin-top:28px}
+#jump .row{display:flex;gap:8px}
+#jump button{
+  font:400 13px/1 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink2);
+  background:var(--card);border:1px solid var(--line);border-radius:17px;padding:10px 15px;
+  cursor:pointer;box-shadow:0 3px 12px rgba(60,48,32,.08);letter-spacing:.04em;
+}
+#jump button:hover{border-color:#cbb994;color:var(--accent)}
+#jump button:active{transform:translateY(1px)}
+
+/* 章末换章 */
+.chnav{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+  margin-top:28px;padding-top:14px;border-top:1px dashed #e6ddc9;
+  font:400 13px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;
+}
+.chnav a{color:var(--muted);text-decoration:none;max-width:47%}
+.chnav a:hover{color:var(--accent)}
+.chnav a .k{display:block;font-size:11.5px;letter-spacing:.14em;color:#a89a83;margin-bottom:1px}
+.chnav a.nx{text-align:right;margin-left:auto}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px 72px}
+  .cover{padding:64px 0 48px}
+  .cover h1{font-size:30px}
+  .chapter{padding:22px 20px}
+  .sechead .dek{display:none}
+  nav.toc{padding:18px 18px}
+  nav.toc a{display:block;white-space:normal;margin:0}
+  .tocch a{display:block;white-space:normal;margin-right:0}
+  table{font-size:13.5px}
+  th,td{padding:8px 8px}
+  .contract{padding:4px 14px 12px}
+  .contract td:first-child{white-space:normal;width:62px;font-size:12px}
+  #jump{right:12px;bottom:12px}
+  #jump .panel{max-height:46vh;min-width:184px}
+  .chnav{font-size:12.5px}
+}
+
+@media print{
+  #bar,#top,nav.toc,#jump,.chnav{display:none}
+  body{background:#fff;font-size:11.5pt;line-height:1.72}
+  .cover{background:#fff;color:#000;margin:0 0 24pt;padding:0 0 18pt;border-bottom:2px solid #000;width:auto}
+  .cover-in{padding:0}
+  .cover h1{font-size:26pt}
+  .cover .kicker,.cover .by,.cover .formula,.cover .stamp{color:#333}
+  .cover:after{display:none}
+  .chapter{border:1px solid #ccc;border-left:3px solid #666;page-break-inside:avoid;background:#fff}
+  details.ans{border-left-color:#999}
+  details.ans summary{color:#444}
+  a{color:#000;text-decoration:none}
+  .sec{page-break-inside:auto}
+  h2{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="cover">
+  <div class="cover-in">
+  <div class="kicker">Book Distill · 蒸馏笔记</div>
+  <h1>东晋门阀政治</h1>
+  <div class="by">田余庆</div>
+  <div class="formula">皇帝垂拱，士族当权，流民出力 —— 三者缺一，门阀政治即散。</div>
+  <div class="stamp">按 book-distill v3 契约拆解 · 2026.12.08</div>
+  </div>
+</header>
+<div class="wrap">
+<nav class="toc"><b>目录</b><a href="#sec-contract">01 文体契约</a><a href="#sec-problem">02 作者的问题</a><a href="#sec-map">03 全书地图</a><a href="#sec-chapters">04 分章精读</a><a href="#sec-verdict">05 判定与争点</a><a href="#sec-terms">06 术语</a><a href="#sec-appendix">07 附录</a><div class="tocch"><a href="#ch-0">自序 这本书在争什么</a><a href="#ch-1">第一章 释&quot;王与马共天下&quot;</a><a href="#ch-2">第二章 论郗鉴：流民帅怎么被装进体制</a><a href="#ch-3">第三章 庾氏之兴和庾、王江州之争</a><a href="#ch-4">第四章 桓温的先世和桓温北伐问题</a><a href="#ch-5">第五章 陈郡谢氏与淝水之战</a><a href="#ch-6">第六章 门阀政治的终场与太原王氏</a><a href="#ch-7">第七章 刘裕与孙恩：门阀政治的掘墓人</a><a href="#ch-8">后论：门阀政治的解剖</a></div></nav>
+<section class="sec" id="sec-contract"><div class="sechead"><span class="num">01</span><h2>文体契约</h2><p class="dek">先认定这是什么书，再决定怎么读</p></div><div class="body"><div class="contract"><div class="tw"><table>
+<thead><tr><th>字段</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>文体</td><td>史论考据型。七题一案，专题政治史，考据密度高，结论藏在材料对读里</td></tr>
+<tr><td>作者在跟谁吵</td><td>一、把中国中古大族套成“贵族政治／寡头政治”的通行做法（含日本六朝贵族制论）；二、他自己的老师陈寅恪：承其方法（以政治集团解释历史），不承其断（血统与出身决定一切）</td></tr>
+<tr><td>论证的主武器</td><td>专题考证与史料对读，不是理论演绎。一份材料能钉死一次权力转移，他才下判断</td></tr>
+<tr><td>段落律</td><td>叙事档，单段 200–260 字。考据过程可以铺陈，但每段收尾要有一句自己的判断，否则读者会在人名里失去方向</td></tr>
+<tr><td>判定对象</td><td>以经验判断（谁在何时拿到什么）与理论框架（“变态论”、三条件论）为主。类比只作旁证，不单独立表</td></tr>
+<tr><td>篇幅预算</td><td>骨架 3 章（自序、第二章郗鉴、后论）各 1200–1500 字；肌理 6 章各 700–950 字；全书约 1.1 万字</td></tr>
+</tbody></table></div>
+<h2>为什么是这一档</h2>
+<p>这本书的论证不在长句里，在材料的铺排里。田余庆写王导，会先摆司马睿的法统缺口，再摆王衍的“三窟”，最后才落到同登御床这个动作上。段落压到 95 字，这些材料就只剩结论，考据的力气全丢。</p>
+<p>因此本稿不用“结论单独成行”的写法。史论的结论必须长在材料上，单独拎出来会变成口号——读者会记住“共天下是合伙制”，却不知道这个判断是靠哪三份材料立起来的。</p>
+<h2>判定对象的分层</h2>
+<ul>
+<li><strong>事实层</strong>：某件事是否如他所述（兵力、诏文、官职、时序）。这一层多半能查，判“成立／存疑／被推翻”。</li>
+<li><strong>框架层</strong>：他那套解释装置还灵不灵（变态论、三条件论、上下游均势论）。这一层不该判真伪，判“仍有效／局部有效／已被替代”。</li>
+<li><strong>类比层</strong>：他把门阀政治拿去比今天，比得对不对。这一层只作旁证，判“适用／待观察／不适用”，且不追求齐全。</li>
+</ul>
+<h2>本稿的三处取舍</h2>
+<ol>
+<li><strong>不写“当代镜鉴”专段</strong>。旧版每章配一条现实案例（黎巴嫩教派分权、日本派阀、PMF、韩国戒严），读起来热闹，但史论里强行比附会把读者的注意力从材料引到新闻上。本稿只保留四处真同构的类比，集中在判定层的第三表。</li>
+<li><strong>骨架章选郗鉴而非淝水</strong>。淝水是高潮，郗鉴是地基。门阀政治凭什么能立一百年，答案在京口的流民与荆襄的兵，不在八万人打赢的那一仗。</li>
+<li><strong>保留“还看今朝”的判断，去掉“还看今朝”的章</strong>。总决算放进 <code>04-verdict.md</code>，不再冒充原书的一章。</li>
+</ol></div></div></section><section class="sec" id="sec-problem"><div class="sechead"><span class="num">02</span><h2>作者的问题</h2><p class="dek">他在跟谁吵，刀落在哪</p></div><div class="body"><h2>一、他在跟谁吵</h2>
+<p>第一个对手是“贵族政治”这个套子。</p>
+<p>二十世纪的魏晋南北朝研究，有一条很方便的路：把中国中古的大族比作欧洲封建贵族，把门阀时代说成贵族政治或寡头政治，一路套到江左五朝、六朝，甚至整个魏晋南北朝。日本学界从内藤湖南到宫崎市定，把六朝理解为贵族制社会，这套说法影响很大。</p>
+<p>田余庆不接受这个前提。他在访谈里说得很直：用中国古史套西欧历史框架，“因而难于使历史上通下串，左右关联”，最后出来的是“中西无别的所谓贵族政治”。他的反命题只有一句：中国古史里始终是皇权至上，皇权专制才是运转历史的枢纽。</p>
+<p>第二个对手更近，是他的老师陈寅恪。</p>
+<p>陈寅恪用政治集团解释历史，这一手田余庆全盘继承。分歧在解释的落点：陈寅恪讲曹魏与司马氏之争，讲的是宦官与士大夫两个阶级，说到底带血统论的底色；田余庆认为曹氏父子早已转化为皇权的代表，出身那笔旧账解释不了后来的禅代。</p>
+<p>这个分歧决定了全书的方法。老师用理论把断裂的碎片缝起来，学生反过来，只肯用材料本身把碎片摆平。</p>
+<h2>二、哪一刀是新的</h2>
+<p>别人问“士族有多强”，他问“皇权被改造成了什么形状”。</p>
+<p>一刀在这里：门阀政治不是一种社会形态，是一种<strong>政治形态的短暂变体</strong>。皇位保留，皇帝垂拱，决策权分给几家门户——这三件事同时成立，才叫门阀政治。按这把尺子量，只有东晋一百年合格：孙吴是宗室与江东大族的割据，皇权本身地方化；南朝是皇权回收，士族位高而无权；北方士族在胡族政权下做事，头上始终有一位不吃这一套的主子。</p>
+<p>第二刀是给这一百年找到了军事地基。历来讲门阀，讲婚宦、讲田庄、讲玄学，讲的都是士族凭什么“贵”。田余庆问的是另一个问题：士族凭什么能“打”。</p>
+<p>答案是流民。南渡的流民帅带着乡里、部曲、坞堡武装过江，朝廷给官号、给粮、给驻地，换他们出力。京口与襄阳两支武力形成上下游均势，东晋七十余年的和平就架在这上面。</p>
+<p>一句话可检验：<strong>东晋的门阀政治，是皇权、士族、流民三方在特定军事条件下形成的共治，条件一变即散。</strong></p>
+<h2>三、他没说什么</h2>
+<p>第一处，流民为什么只能“出力”。</p>
+<p>他解释了流民帅如何被装进体制（给编制、给驻地、给养），也解释了刘裕如何从体制外接管政权。中间那段空白他没细说：从郗鉴到刘裕，八十年里流民武装一直有兵，为什么始终没有自己坐上去？</p>
+<p>他给了一半答案：流民帅没有文化资本，被门户排斥，进不了建康的圈子。但“为什么偏偏是京口”只给了地理与人口，没给比较——襄阳的雍州兵同样能打，同样在下游上游之间，为什么北府兵成了主角，雍州兵始终是配角？这一问，书里没有正面回答。</p>
+<p>第二处，“变态”缺一把量尺。</p>
+<p>全书的核心定性是：门阀政治是皇权政治的变态。这个判断靠的是“皇权至上”这一前提，但书里没有给出常态的量化标准——皇权强到什么程度算常态回归？士族占到几席算变态？定性靠的是史学家的整体感，不是可操作的指标。这不是缺陷，是文体的代价，但读者该知道尺子在哪。</p>
+<p>第三处，经济与文化的关系没缝合。</p>
+<p>后论第五节讲田庄，说经济因素“毕竟不能否定”；第六节讲玄学与儒学，说文化条件“有时也能起决定作用”。两句话并排放着，中间的层级没交代。他自己显然有分层（阶层看经济，个人看文化），但书里没有把这层意思写成一句话。</p>
+<p>这三处空白，就是后面判定表的种子。</p></div></section><section class="sec" id="sec-map"><div class="sechead"><span class="num">03</span><h2>全书地图</h2><p class="dek">主线、承重论点、读法</p></div><div class="body"><blockquote>皇帝垂拱，士族当权，流民出力 —— 三者缺一，门阀政治即散。</blockquote>
+<h2>主线</h2>
+<p>317 年司马睿在建康立足，没有兵、没有威望去撑一个朝廷，只能跟琅邪王氏做一笔交易：皇位归司马氏，权力对半分。此后一百零三年，郗、庾、桓、谢、太原王五家轮流上桌，皇帝坐在上面看着。</p>
+<p>这套格局能维持，靠三个条件同时成立：皇权不振（皇帝有名义无实力）、士族专兵（军队指挥权在门户手里）、北方压力（胡族政权逼着南北对立）。三个条件里任何一条松动，格局就开始走形。淝水之后北方压力骤减，皇权试着回摆，士族手里又没了兵，于是四十年内散场。</p>
+<p>田余庆的狠话在最后：门阀政治从皇权政治而来，又向皇权政治而去。它是一个变态，一段插曲，不是中国历史的一个阶段。</p>
+<h2>承重论点（只列四条，其余交给章节）</h2>
+<ol>
+<li><strong>门阀政治的定义是政治形态，不是社会形态</strong>：皇位保留、皇帝垂拱、决策权分割，三者同时成立才算。<a href="#ch-0">→ 自序</a></li>
+<li><strong>它的军事地基是流民武装</strong>：门阀政治不是清谈谈出来的，是流民帅带着乡里部曲过江打出来的；京口与襄阳两支武力形成均势，均势带来七十余年和平。<a href="#ch-2">→ 第二章</a></li>
+<li><strong>共治的边界由“不可替代”划定</strong>：谁想集中权力，谁就触发联合反抗——庾亮试过，桓温试过，都失败。<a href="#ch-3">→ 第三章</a>、<a href="#ch-4">→ 第四章</a></li>
+<li><strong>终场不是被推翻，是没人接得住</strong>：士族无兵、人才断档、皇权想振作而无能力，最后由体制外的北府武将接管，再以皇权名义重装。<a href="#ch-6">→ 第六章</a>、<a href="#ch-7">→ 第七章</a>、<a href="#ch-8">→ 后论</a></li>
+</ol>
+<h2>权重图</h2>
+<p>不是每章一样重。读的时候按档分配力气。</p>
+<div class="tw"><table>
+<thead><tr><th>档</th><th>章</th><th>篇幅</th><th>为什么是这一档</th></tr></thead>
+<tbody>
+<tr><td>骨架</td><td>自序</td><td>1200 字</td><td>全书门槛：先切干净概念，后面七题才有地方落</td></tr>
+<tr><td>骨架</td><td>第二章 郗鉴</td><td>1400 字</td><td>全书最原创的一章：把“流民”这个军事变量装进政治史</td></tr>
+<tr><td>骨架</td><td>后论</td><td>1500 字</td><td>理论收口：门户来源、变态论、三条件</td></tr>
+<tr><td>肌理</td><td>第一章 王与马</td><td>850 字</td><td>共治的合同怎么签的</td></tr>
+<tr><td>肌理</td><td>第三章 庾王江州</td><td>750 字</td><td>共治的第一条铁律：集中权力必遭联合反制</td></tr>
+<tr><td>肌理</td><td>第四章 桓温</td><td>950 字</td><td>最强的人为何也只能当“最像皇帝的人”</td></tr>
+<tr><td>肌理</td><td>第五章 谢氏淝水</td><td>1000 字</td><td>高潮章：赢了最大一仗，交出了相权与兵权</td></tr>
+<tr><td>肌理</td><td>第六章 太原王氏</td><td>750 字</td><td>终场形态：士族从合伙人降为依附者</td></tr>
+<tr><td>肌理</td><td>第七章 刘裕孙恩</td><td>850 字</td><td>掘墓人：次等士族与道教武装</td></tr>
+<tr><td>略读</td><td>各章考据细节</td><td>—</td><td>地名、谱系、官称的具体辨证，第一遍可跳，回查时再看</td></tr>
+</tbody></table></div>
+<p>配比约 4:5:1。骨架章的总字数占全书四成，这是有意的：把力气放在定义、军事地基与理论收口三处，中间的叙事章读快一点不会漏。</p>
+<h2>三条读法</h2>
+<p><strong>一、想弄清“门阀政治到底是什么”</strong>：自序 → 后论 → 再回头读第一至七章。先拿定义，再看案例，最后看作者如何用案例反证定义。</p>
+<p><strong>二、想学他怎么用材料</strong>：第一章（一份诏文、两个动作）→ 第四章（一张遗诏的改笔）→ 后论（谚语与田庄的互证）。看同一份材料在他手里能撑起几层判断。</p>
+<p><strong>三、只想知道这一百年怎么走完</strong>：第一章 → 第二章 → 第五章 → 第七章。四章串起来就是一条从签约到清算的线，庾、桓、太原王三家可跳过。</p>
+<h2>必记的数字</h2>
+<ul>
+<li><strong>317—420</strong>：东晋一百零三年。门阀政治的完整寿命。</li>
+<li><strong>五家</strong>：琅邪王氏、颍川庾氏、谯国桓氏、陈郡谢氏、太原王氏。严格意义的东汉世家只有桓氏，而桓氏因桓范之诛早已断脉。</li>
+<li><strong>两支武力</strong>：京口（今镇江）的北府兵、襄阳的雍州兵。一在下游护建康，一在上游扼荆襄。</li>
+<li><strong>8 万对 87 万</strong>：淝水之战晋军与秦军号称数。实际到前线的秦军十余万，胜负不在人数。</li>
+<li><strong>三条件</strong>：皇权不振、士族专兵、民族矛盾。缺一即变。</li>
+</ul></div></section><section class="sec" id="sec-chapters"><div class="sechead"><span class="num">04</span><h2>分章精读</h2><p class="dek">骨架详读，肌理略读</p></div><div class="body"><article class="chapter" id="ch-0"><h2 class="ctitle">自序 这本书在争什么</h2><p class="wtag">骨架 · 约 1400 字</p>
+<blockquote>本章回答：同样是大族当道，凭什么说门阀政治只存在东晋一百年？</blockquote>
+<h3>机制拆解</h3>
+<p>先看旧说法。中外学者多把门阀政治讲成贵族政治或寡头政治，一路套到江左五朝、六朝，甚至整个魏晋南北朝。这套讲法有个没言明的前提：中国也走过了贵族社会，皇权只是贵族之间的仲裁者。</p>
+<p>田余庆把这个前提掉过来。中国古史里始终是皇权至上，皇权专制才是运转历史的枢纽；朝代变了，制度外观变了，那套统治思想与机制却留在“社会躯体的骨髓”里。既然如此，讨论门阀得先承认皇权这个背景，再看士族有没有越过它。</p>
+<p>判据随之改变。不是“士族势力大不大”，而是“士族有没有跟皇权并排站”。皇位保留，皇帝垂拱，决策权分给几家门户——三条同时成立，才叫门阀政治。</p>
+<p>按这把尺子量一遍。孙吴是宗室加江东大族的割据，皇权本身地方化，谈不上并立。南朝是皇权收回，士族位高而无实权，王、谢照样做官，做的是清闲官。北方士族在胡族政权下做事，头上始终有一位不吃门第这一套的主子。三家都不合格。</p>
+<p>只有东晋。317 年司马睿在建康立足，到 420 年刘裕代晋，一百零三年。这判据不是先验的，是从“皇权至上”这个前提一路推下来的：如果皇权是枢纽，那么士族与皇权并排的时段必然极短，因为它同时冒犯了皇权的独尊与士族的自尊。</p>
+<p>方法上也换了路子。不写编年通史，七个人物或事件一案一题，各自能独立成立，最后靠《后论》收口。考据占的篇幅很大，但考据不是目的，是为了把“谁在什么时候拿到了什么”钉死；钉死了才谈性质。</p>
+<h3>最脆弱处</h3>
+<p>“变态”这个词承担的重量太大。它一面否定了贵族制论，一面又承认东晋确实偏离了常态。可偏离的尺子是什么？书里没有可操作的指标，只有史学家的整体判断。</p>
+<p>这一处一松，全书的分期就跟着松。后来的批评正是从这里下手的：侯旭东说，从结局给门阀政治定性，再回头解释它如何形成，是把过程写成了“线性历史观”的曲折表达。他举的例子很硬——司马睿称帝后曾重用刘隗、刁协，行“刻碎之政”，试图重振皇权；只因王敦起兵、兵败，共治才得以维持。</p>
+<p>这就把“王与马共天下”从一次签约，改读成一次失败的反抗之后才稳住的临时安排。如果那次反抗成功，门阀政治可能根本不会出现。</p>
+<h3>一句原文</h3>
+<blockquote>“严格意义的门阀政治只存在于东晋一朝。”（自序）</blockquote>
+<h3>误解诊所</h3>
+<p>最常见的误读，是把“变态”当成贬义，以为作者在说门阀政治畸形、病态。</p>
+<p>他的用法是生物学的：变态即形态变异，相对常态而言，不含褒贬。他自己写得很清楚，门阀政治是“暂时性和过渡性”的，从皇权政治来，向皇权政治去。读成贬义，就会错过真正的意思：这不是中国历史走岔了，是皇权政治的一次自我变形。</p>
+<h3>自测</h3>
+<ol>
+<li>用一句话说清“士族专权”和“门阀政治”的差别。</li>
+<li>孙吴为什么不算门阀政治？</li>
+<li>三个条件里，哪一个属于外部条件？</li>
+<li>迁移：一家家族企业请了职业经理人，董事会与家族并立，用本书标准判成什么？</li>
+</ol>
+<details class="ans"><summary>看答案</summary><div class="a">要点：①有没有跟皇权并排、皇位是否保留；②宗室与地方大族的割据，皇权未与士族并立；③北方民族矛盾；④看名义所有权与实际经营权是否分离、双方是否都不可替代。</div></details>
+<h3>收敛</h3>
+<p>这本书争的不是“士族有多强”，而是“皇权被改造成了什么形状”。它是全书的门槛：概念先切干净，后面七题才有地方落。</p></article>
+<article class="chapter" id="ch-1"><h2 class="ctitle">第一章 释“王与马共天下”</h2><p class="wtag">肌理 · 约 900 字</p>
+<blockquote>本章回答：一个没有兵的宰相，怎么把皇帝变成了合伙人？</blockquote>
+<h3>定位</h3>
+<p>这是共治的第一份合同。看它怎么签成、条款写在哪，后面一百年的争执就都有出处。</p>
+<h3>机制</h3>
+<p>先看司马睿手里的牌。他在晋室诸王中无威望、无实力、无功劳，法统上与武、惠、怀、愍四帝疏而又疏；长安那边愍帝的正朔还在，他连“唯一合法”都算不上。这样的条件想在江左称帝，只能借别人的分量。</p>
+<p>王导的分量来自三处。一是江东本土大族，顾荣、贺循这些人点头，政权才落得了地；二是南渡的司马越旧部，永嘉前后从洛阳南来的名士多半出自东海王越府，他们知道司马睿与司马越的渊源；三是王敦手里的兵。</p>
+<p>再往上看一层，是王衍在洛阳留的后路：王澄去荆州，王敦去青州，王导跟着司马睿去江东。中原一乱，只有江东这一窟成活。“三窟”本是避祸的安排，结果成了开国的基础。</p>
+<p>交易内容后来写得很清楚。元帝正位时拉王导同登御床，王导推辞。这个动作不是亲密，是公开承认：皇权与士族之间处于一种不正常的状态——双方都清楚，谁也不能单独成立。</p>
+<p>第四节的“不与刘、石通使”常被读成民族大义。田余庆的读法更冷：司马越系与司马颖系是死敌，刘渊、石勒当年站在司马颖一边，江左政权是司马越系的延续，天然不可能跟刘、石握手；更要紧的是合法性，江左的全部本钱是“晋室正朔”，与石勒通使等于自认只是诸多政权之一。</p>
+<h3>最脆弱处</h3>
+<p>整章的关键动作只有一个：同登御床。这个细节来自《晋书》的叙述，而它究竟是当场发生的推让，还是后来追叙的礼仪表演，材料本身分不清。若判为追叙，本章的“合同”说就软了一层——合同可能是事后追认的，不是当场签的。</p>
+<h3>一句判断</h3>
+<p>王导不是忠臣，也不是权臣，他是制度设计者，把皇权改造成了合伙制。他的“不作为”其实是作为：反复阻止庾亮、卞壸一类人搞“综核名实”，不是懒政，是在守合伙制的边界。</p></article>
+<article class="chapter" id="ch-2"><h2 class="ctitle">第二章 论郗鉴：流民帅怎么被装进体制</h2><p class="wtag">骨架 · 约 1500 字</p>
+<blockquote>本章回答：一个手里只有流民武装的将领，凭什么成为门阀政治的支柱？</blockquote>
+<h3>机制拆解</h3>
+<p>东晋初年的兵力账很不好看。中央没有直属的强兵，扬州一带兵源枯竭，真正能打的是南渡的流民帅——带着乡里、部曲、坞堡武装一起过江的北方豪帅，如郗鉴、苏峻、刘遐、郭默。</p>
+<p>这些人半独立：有兵、有乡里纽带、有自己的人马。朝廷给官号、给粮、给驻地，换他们出力。这笔交换是门阀政治真正的底盘，也是全书最原创的一处发现。</p>
+<p>郗鉴的特殊在于，他本人就是流民帅，却选择进入体制，而且做得极成功。王敦之乱（324）时，他与王导、温峤配合，靠分化与勤王把乱事压下去；苏峻之乱（327—329）时，他镇京口，与陶侃、温峤合势，再收拾一次残局。两次都是残局，两次都收得住。</p>
+<p>京口的价值是地理加人口。它在长江下游南岸，正当建康门户；晋陵一带聚集大量流民；又有漕运之利。谁镇京口，谁就捏着建康的命门。郗鉴长期刺徐州、镇京口，京口重镇由此成型。</p>
+<p>收编的代价也在这里显形。朝廷给流民帅官号与给养，兵却仍是将领的私兵。这就是“士族专兵”的起点：军队指挥权落在门户手里，不落在皇帝手里。</p>
+<p>结果是均势。下游京口的北府兵、上游襄阳的雍州兵，各守一段，互相牵制。上下游谁想动，另一方就能顺流或顺江而下。东晋七十余年的和平，靠的不是强，是互相卡死。</p>
+<p>这一章的分量在于，它把门阀政治从“文化现象”拉回“暴力问题”。士族能清谈、能作诗、能把持选官，这些都是真的；但让他们在皇帝面前站得住的，是手里那支不完全听朝廷的兵。</p>
+<h3>最脆弱处</h3>
+<p>“均势带来七十余年和平”这句话太快。</p>
+<p>和平也可能来自另外两处：北方压力让内战成本太高；流民帅需要朝廷的粮与官号，离开体制就养不活兵。均势只是其中一环，且均势本身解释不了同一时期频繁的政变与废立——没有大打，不等于没有清算。</p>
+<p>田余庆说的是“没有大打内战”，这个限定他守住了；后来引用的人常常把它放大成“和平”，那就越界了。</p>
+<h3>一句原文</h3>
+<blockquote>“皇帝垂拱，士族当权，流民出力。”（《后论》）</blockquote>
+<p>三个词各指一方，缺一条这幅图就拼不起来。这也是全书最省字的一次概括。</p>
+<h3>误解诊所</h3>
+<p>常有人把流民帅读成“地方军阀”，然后顺理成章地说东晋是藩镇割据的早版。</p>
+<p>差别在依附方向。军阀求独立，流民帅求编制：他们要的是官号、粮道、驻地合法化。郗鉴一辈子在体制内做缓冲，苏峻一反就迅速失去号召力，正因为“反”等于放弃编制。刘裕后来能成事，也不是因为兵多，是因为他先接住了皇权这个名义。</p>
+<h3>自测</h3>
+<ol>
+<li>东晋初年朝廷为什么必须依赖流民帅？</li>
+<li>京口的三重价值是什么？</li>
+<li>“士族专兵”具体指什么？它跟“士族专权”差在哪？</li>
+<li>迁移：某地行业协会掌握实际资源，政府给它挂牌、给经费，用本章框架预判结果。</li>
+</ol>
+<details class="ans"><summary>看答案</summary><div class="a">要点：①中央无兵、扬州兵源枯竭；②建康门户、流民聚集、漕运；③军队指挥权在门户而非皇权，专权是人事与决策，专兵是武力；④编制化不等于控制，关键看人事与财源是否随编制一起交出去。</div></details>
+<h3>收敛</h3>
+<p>门阀政治不是文人清谈出来的，是流民武装打出来的。这一章上承“共天下”的合同，下启庾、王两家为江州翻脸。</p></article>
+<article class="chapter" id="ch-3"><h2 class="ctitle">第三章 庾氏之兴和庾、王江州之争</h2><p class="wtag">肌理 · 约 800 字</p>
+<blockquote>本章回答：门阀之间抢地盘，为什么从来抢不到灭门？</blockquote>
+<h3>定位</h3>
+<p>共治的第一条铁律在这里立起来：谁想集中权力，谁就触发联合反抗。</p>
+<h3>机制</h3>
+<p>庾亮的起点很好：明帝庾皇后之兄，外戚加辅政。他的问题是想法太多。325 年明帝死，他与王导同受遗诏辅政，随即想“以法裁抑”士族，把流民帅苏峻征入京师、夺其兵。327 年苏峻反，建康陷落，庾亮出奔。</p>
+<p>这一仗给了门阀政治一条硬规矩：庾亮是外戚、是执政，照样被联手的士族与流民帅打回去。集中权力的代价不是失败，是被所有人当成共同敌人。</p>
+<p>乱平之后，庾亮引咎出都，先镇芜湖，后镇武昌，做荆州刺史。上游由此出现第二个权力中心，与建康的王导对峙。中央失势者退到上游反而获得更大实权，这是东晋政治的固定套路。</p>
+<p>江州的地位来自位置。它在荆、扬之间，谁控制江州，谁就能顺流威胁建康，或者截断上游的粮道与兵道。咸康年间，庾、王两家为江州、豫州的刺史人选反复较量，各派亲信，互相上表攻击。结果是庾氏得江州，王氏保扬州，谁也没吃掉谁。</p>
+<p>上游还要经营襄阳。庾翼接兄位后，派桓宣守襄阳，把汉水防线做实。襄阳的流民武装成了荆、江的屏障，也成了后来桓温起家的资本。</p>
+<h3>最脆弱处</h3>
+<p>“斗而不破”的解释容易被读成一种默契，好像各家都懂得克制。更可能的实情是：谁都算过账，破局的成本高于忍耐。这条规律靠的是力量对比，不是政治文明。一旦有人判断能速胜（桓温据荆州、掌重兵），均势立刻破。</p>
+<h3>一句判断</h3>
+<p>上下游之争的目的不是赢，是让对方赢不了。庾亮输了面子，却用失败证明了平衡不可打破——此后庾、桓、谢各家执政，都照这条规矩办。</p></article>
+<article class="chapter" id="ch-4"><h2 class="ctitle">第四章 桓温的先世和桓温北伐问题</h2><p class="wtag">肌理 · 约 1000 字</p>
+<blockquote>本章回答：最强权臣手握重兵、三次北伐，为什么还是改变不了格局？</blockquote>
+<h3>定位</h3>
+<p>全书最锋利的一章。它证明的不是“野心会失败”，是“在门阀政治里，最强的人也只能当最像皇帝的人”。</p>
+<h3>机制</h3>
+<p>先看出身。桓温自称谯国桓氏，祖上是东汉桓荣。可桓荣六世孙桓范在魏世罹嘉平之难，诛及三族，门户源流早断。东晋这一支是刑家孑遗，连追认先人都不敢。门第不够，只能拿功来补。</p>
+<p>他的路径很清楚。先取荆州：345 年庾翼死，庾爰之想继任，朝廷不许，桓温接任荆州刺史，把上游拿到手。再取军功：347 年灭成汉、收复蜀地；354 年北伐至灞上；356 年再北伐、收复洛阳；369 年第三次北伐，走到枋头。</p>
+<p>北伐的功能是双份的。对外是收复失地，对内是攒“摄政”的资格。军功越大，朝廷越没有理由把他挡在枢机之外。</p>
+<p>枋头一败把这条路截断。粮道不通，前燕慕容垂追击，损失三万。军功路线走不通，他改走废立：371 年废海西公，立简文帝。废立是核选项，用了就没有退路，所以他必须在死前拿到“九锡”，把权位合法化。</p>
+<p>关键的纸在这里。简文帝临终遗诏，原文写的是“如诸葛武侯、王丞相故事”，让桓温摄政。王彪之、谢安把诏书改笔，只留下辅政的名义。一字之差，摄政变辅政，桓温的合法性当场蒸发。他反复求九锡，谢安、王坦之拖了又拖，拖到他 373 年病死。</p>
+<h3>最脆弱处</h3>
+<p>把桓温读成“篡位未遂的野心家”，整章就白读了。他的失败不在军事，也不在道德，在体制：门阀政治不允许任何一家独大，连最强的那个也不行。反过来说，如果枋头不败，他真能受禅吗？书里没有给出答案，这处空白比结论更值得想。</p>
+<h3>一句判断</h3>
+<p>桓温一辈子在跟“名”较劲。他可以废帝，却始终不敢自己称帝；可以逼朝廷，却必须先让朝廷给他加九锡。权力的形式在这里比实质更硬——没有那张诏书，兵再多也只是兵。</p></article>
+<article class="chapter" id="ch-5"><h2 class="ctitle">第五章 陈郡谢氏与淝水之战</h2><p class="wtag">肌理 · 约 1050 字</p>
+<blockquote>本章回答：八万人怎么打赢号称百万的大军？赢了以后为什么主动交权？</blockquote>
+<h3>定位</h3>
+<p>全书的高潮，也是门阀政治最后一次体面的收场。</p>
+<h3>机制</h3>
+<p>谢氏的起点比王氏晚。谢鲲是玄学名士，谢尚做到豫州刺史，谢奕、谢万相继，谢万北伐失败被废，门户一度危险。谢安四十岁后才正式出仕，靠的是名望与家族需要。</p>
+<p>他执政的手法叫“镇之以静”。不搞大规模改制，不轻易动上下游的人事，把侨姓与吴姓的矛盾、荆扬之间的矛盾都压在台面下。这种“不作为”在乱世里是稀缺品，因为它让各方的损失预期都降到最低。</p>
+<p>北府兵是谢玄的成果。377 年前后，谢玄以兖州刺史镇广陵，在京口、晋陵一带募流民武装，刘牢之做前锋。这支兵的成分是流民，指挥权在谢氏，驻扎地是京口。三个要素合起来，才是北府兵。</p>
+<p>383 年战事起来。前秦号称百万，实际到前线的十余万；东晋八万。苻坚的判断是“半渡而击”，结果前秦军后撤时自乱，朱序在阵后喊“秦兵败矣”，全军崩解。洛涧一战，刘牢之以五千破梁成，先打掉了前秦的锐气。</p>
+<p>田余庆把淝水与灭吴放在一起比，结论很扎实。相同的：都是北强南弱，都有顺流之势，都是臣僚多异议。不同的：西晋准备了十几年（羊祜垦田积谷、王濬造船七年），前秦只有一年多；西晋得民心，前秦民族矛盾未消；孙吴已呈瓦解之象，东晋政局大体稳定。所以他判淝水兼具统一战争与民族入侵两重性质，主要一面是民族入侵。</p>
+<p>战后谢氏的选择才是重点。385 年谢安出镇广陵避祸，同年死；388 年谢玄解北府之任，退居会稽。赢了最大一仗，却把相权和兵权一起交出去。这在东晋门阀史上极罕见，也说明皇权与宗室的压力已经压过了士族。</p>
+<h3>最脆弱处</h3>
+<p>淝水的胜负被讲了太多遍，容易讲成“以少胜多”的神话。田余庆的解释其实更冷：前秦不是被打败的，是自己散的——军队成分复杂、民族矛盾未消、后方权力分配未完成，一后撤就崩。这么看，胜方的作用被高估了，“八万”这个数字的象征意义也被放大了。</p>
+<h3>一句原文</h3>
+<blockquote>“镇之以静，群情自安。”（《晋书·谢安传》，书中引）</blockquote>
+<p>八个字里没有一件事是主动做的。谢安的政治才能，恰恰在于知道哪些事不能做。</p>
+<h3>一句判断</h3>
+<p>淝水不是门阀政治的胜利，是它最后一次体面的收场。谢氏交出相权与兵权，不是谦退，是看清了：北方压力一松，共治的前提就少了一条，再不退，就要被清算。</p></article>
+<article class="chapter" id="ch-6"><h2 class="ctitle">第六章 门阀政治的终场与太原王氏</h2><p class="wtag">肌理 · 约 800 字</p>
+<blockquote>本章回答：皇权最后一次回摆，为什么还是失败？</blockquote>
+<h3>定位</h3>
+<p>终场形态：士族从合伙人降为依附者。</p>
+<h3>机制</h3>
+<p>淝水之后三年，东晋的当轴人物几乎清空。桓冲 384 年死，谢安 385 年死，谢玄、谢石 388 年相继死。人才断档不是偶然，是门阀通婚圈太窄、三四代之后的必然结果。</p>
+<p>孝武帝的机会来了。他两手并用：一手用同母弟会稽王司马道子掌相权，384 年起录尚书六条事，与谢安共参机衡；一手用儒生，范宁、徐邈、王雅都以儒学进用，范宁在余杭、豫章兴学，徐邈作《五经音训》，宁康三年孝武帝还亲自讲《孝经》。兴儒学与振皇权是一件事的两面——儒生没有门第资本，只能忠于皇帝。</p>
+<p>太原王氏在这个当口登场，但它跟前面几家不一样。王、庾、桓、谢都掌过兵，太原王氏没有兵权，也没有足以支撑局面的独立人物。它只能依附：王蕴一支依附孝武帝（王蕴女为孝武帝皇后），王坦之一支依附司马道子（王坦之孙女为道子妃）。</p>
+<p>于是东晋末年的政争有了两层结构。表层是主相相持，皇帝与弟弟争权；里层是后党与妃党相争，两支王氏各拥一方。士族不再是合伙人，只是依附者。</p>
+<p>396 年孝武帝死，安帝立，道子专权。王恭两次起兵（397 讨王国宝、398 再举），第二次被刘牢之倒戈，兵败被擒斩；上游殷仲堪、桓玄、杨佺期连兵，399 年桓玄并吞殷、杨；402 年桓玄入建康，403 年代晋立楚。</p>
+<p>田余庆的判断很硬：门阀政治的两个基本条件是皇权不振、士族专兵。到太原王氏，皇权在试图振作，士族已无兵。两个条件都不成立，所以它的覆灭就是门阀政治的终场。</p>
+<h3>最脆弱处</h3>
+<p>“终场”这个说法把太原王氏写得太被动。王恭两次起兵、桓玄代晋，都是士族在动手，不是坐等。更准确的说法或许是：门阀政治不是在这里结束的，是在这里失去了自我修复的能力——它还能制造混乱，不能制造秩序。</p>
+<h3>一句判断</h3>
+<p>门阀政治的终点不是被推翻，是没人接得住。皇权想振作而无能力，士族想维持而无兵，两边都空着，中间的位置就只能留给外来者。</p></article>
+<article class="chapter" id="ch-7"><h2 class="ctitle">第七章 刘裕与孙恩：门阀政治的掘墓人</h2><p class="wtag">肌理 · 约 900 字</p>
+<blockquote>本章回答：门阀政治到底是被谁终结的？</blockquote>
+<h3>定位</h3>
+<p>清算章。门阀不是被皇权收回的，是被体制外的武力接管后，再以皇权的名义重装。</p>
+<h3>机制</h3>
+<p>先看北府兵的下场。388 年谢玄解职退居会稽，北府宿将星散，分驻淮北、淮南各州，不再成系统。淝水之后北方大乱，南北之间反而少有大仗，北府兵一时没有外战可打，也就没有被重新整合的理由。</p>
+<p>孙恩的机会来自三吴的民怨。399 年，司马元显为补充京师兵力，发东土诸郡“免奴为客者”充兵役，号“乐属”，把人从士族田庄里抽走。这一刀同时割到吴姓士族的利益和农民的生计。孙恩自海岛起兵，会稽一路响应，旬日之间众至数十万，会稽内史王凝之被杀。</p>
+<p>孙恩的家族属于“次等士族”：琅邪孙氏，晚渡，门第够不上胜流。孙泰以天师道交接帝王公卿，398 年被司马元显诱杀，孙恩逃入海岛。道术是组织手段，不是信仰主题——对一个进不了建康圈子的人来说，宗教是唯一能快速聚人的通道。</p>
+<p>刘裕走的是另一条路。他出身彭城刘氏，居京口，北府旧将，从刘牢之麾下起家。404 年讨桓玄，409 年灭南燕，417 年灭后秦，420 年代晋。他的资本是北府兵，不是门第。</p>
+<p>田余庆把晋末的三股力量摆在一起看：北府武将（刘牢之、刘裕）、晚渡旧族（杨佺期）、道教武装（孙恩、卢循）。三股人都被门阀排斥，都在找出路，路线不同，性质相同。刘牢之三叛三降，最后自缢；杨佺期被桓玄吞并；孙恩败死，卢循继起又败。只有刘裕走通。</p>
+<p>走通的关键不是武力，是“易制”。刘裕要代晋，先得把皇权重新立起来，否则他只是又一个桓玄。所以他一面杀士族（谢混党附刘毅被杀），一面又遗憾得不到谢混奉玺绂——权力归他，体面还得借门阀的。</p>
+<h3>最脆弱处</h3>
+<p>“掘墓人”这个词把因果说得太顺。孙恩起兵扫荡三吴侨姓士族，客观上为刘裕清场，但清场不等于铺路：如果刘裕在 404 年讨桓玄时败了，会有另一个北府武将上来，路线不会变。结构在等人，人只是先到。</p>
+<h3>一句原文</h3>
+<blockquote>“刘裕与孙恩——门阀政治的掘墓人。”（第七章标题）</blockquote>
+<p>标题本身就是一个判断，而且是全书唯一一处把两个人并列成一种历史功能的地方。</p>
+<h3>一句判断</h3>
+<p>次等士族能夺权，不能立刻建立秩序。刘裕必须先重建皇权，才能完成易姓；这一步走不通，他就只是第二个桓玄。</p></article>
+<article class="chapter" id="ch-8"><h2 class="ctitle">后论：门阀政治的解剖</h2><p class="wtag">骨架 · 约 1600 字</p>
+<blockquote>本章回答：门阀士族从哪来，靠什么活，为什么必死？</blockquote>
+<h3>机制拆解</h3>
+<p>第一节先拆门户来源。东晋当权五族：琅邪王氏、颍川庾氏、谯国桓氏、陈郡谢氏、太原王氏。严格意义的东汉世家只有桓氏，而桓氏因桓范之诛早已断脉；王、庾、谢都是新出门户，或只能“尾附”旧族之列。门第的谱系多半是追认出来的，不是自然延续的。</p>
+<p>第二节讲侨姓的来源。南渡的多是司马越府的名士，籍隶黄河以南，门户不深。北方真正根深的旧族（范阳卢、博陵崔、弘农杨）大多不肯南行。所以江左门阀土不厚、根不深、宗族不大，一受摧折就凋零。这一点决定了他们的脆弱。</p>
+<p>第三节是理论核心。皇权政治下，一切社会力量都在皇权之下，不能平行，更不能超越。门阀政治是士族与皇权平行甚至超越，属于变态。形成有个过程：王衍依附司马越，是“王与马”的雏形；到了江左，权力结构才真正变化。</p>
+<p>第四节讲流民。皇帝垂拱、士族当权、流民出力，三句话概括东晋的运转。京口与襄阳两支流民武装形成均势，均势带来七十余年和平，也把流民锁死在“出力”的位置上。</p>
+<p>第五节讲经济。大田庄是物质底盘，占山护泽是与朝廷争户口。朝廷或诏免田庄奴僮为兵，或限禁封锢山泽，都只能偶一为之。</p>
+<p>第六节讲文化。玄学是准入证，儒学（尤其礼学）是齐家的黏合剂。能运转门阀政治的，是“遵儒者之教，履道家之言”的出入玄儒者。王导、庾亮、谢安都是这一类；只会清谈的刘惔、王濛，只能当点缀。</p>
+<p>第七节收口。门阀政治需要三个条件：成熟的士族、丧失权威但有余号召力的皇统、尖锐的民族矛盾。三个条件任一变化，格局就变。所以它是暂时的、过渡的，从皇权政治来，向皇权政治去。</p>
+<h3>最脆弱处</h3>
+<p>第五、六节之间有一道没缝合的缝。</p>
+<p>他说经济因素“毕竟不能否定”，又说文化条件“有时也能起决定作用”。两句话并排放着，中间的层级没有交代，读起来像自相矛盾。</p>
+<p>他真正的意思应该是分层的：作为一个阶层，门阀的兴衰看经济基础（田庄、荫客、占山泽）；作为一个人，能不能进入权力核心看文化资本（玄学、礼学）。刘裕就是反证——他不学无文、没有田庄，照样建宋。经济是阶层的底盘，不是个人的通行证。</p>
+<p>这一层如果不点明，全书最容易被误读成经济决定论。</p>
+<h3>一句原文</h3>
+<blockquote>“门阀政治，是皇权政治的变态。”（《后论》标题）</blockquote>
+<p>一句话把三种流行说法同时挡在门外：它不是贵族政治（因为皇权仍在），不是社会形态（因为它只一百年），也不是历史的常态（因为它是变态）。</p>
+<h3>误解诊所</h3>
+<p>常有人问：既然门阀政治靠士族，为什么士族最后没有变成欧洲式的贵族阶级，反而在南朝之后消失？</p>
+<p>答案在后论第一、二节，很容易被跳过。江左门阀的根太浅：南渡的是黄河以南的中层门户，真正的北方旧族不肯来；他们既没有大宗的宗族，也没有连片的世袭领地，权力全系于官职与皇帝的名义。皇权一回收，他们就只剩头衔。欧洲贵族有独立的土地与司法权，中国的门阀两者都没有。</p>
+<p>差别不在“势大不大”，在“能不能离开皇权单独存在”。</p>
+<h3>自测</h3>
+<ol>
+<li>东晋五大门阀中，哪一家算严格意义的东汉世家？为什么它又不算旧族？</li>
+<li>门阀政治的三个条件分别是什么？哪一条最容易先失效？</li>
+<li>为什么“只会清谈”的名士运转不了门阀政治？</li>
+<li>迁移：一个家族企业靠地产起家、靠学历维持声望，用本章框架判断它的风险点。</li>
+</ol>
+<details class="ans"><summary>看答案</summary><div class="a">要点：①桓氏；桓范被诛，门户已断；②成熟士族、有号召力无实力的皇统、民族矛盾；民族矛盾最先变（淝水之后即松）；③缺治国平天下的儒学资源与实务能力；④经济基础与政治权力的绑定程度、文化资本能否独立存在。</div></details>
+<h3>收敛</h3>
+<p>门阀政治是一套精密的临时装置：士族出人、流民出力、皇帝出名义。任何一件零件坏了，整台机器就停。这是全书的解剖台，也是判定表的判据来源。</p></article></div></section><section class="sec" id="sec-verdict"><div class="sechead"><span class="num">05</span><h2>判定与争点</h2><p class="dek">分层判，不混判</p></div><div class="body"><p>三层分开判，不混判。事实层问“是不是这样”，框架层问“这套解释还灵不灵”，类比层问“把话说到今天说得对不对”。</p>
+<h2>一、事实层</h2>
+<div class="tw"><table>
+<thead><tr><th>判断</th><th>关键依据</th><th>状态</th><th>出处</th></tr></thead>
+<tbody>
+<tr><td>“王与马共天下”是制度安排，不是一句谚语</td><td>王敦初叛得士族普遍支持，再叛遭士族共同反对，规则被两次验证</td><td class="st"><span class="chip ok">成立</span></td><td><a href="#ch-1">→ 第一章</a></td></tr>
+<tr><td>郗鉴镇京口，流民帅被编制化，京口由此成为建康门户</td><td>郗鉴长期刺徐州、镇京口；377 年谢玄仍在京口、晋陵募流民为北府兵</td><td class="st"><span class="chip ok">成立</span></td><td><a href="#ch-2">→ 第二章</a></td></tr>
+<tr><td>简文帝遗诏被王彪之、谢安改笔，摄政变辅政</td><td>《晋书》本纪与谢安、王彪之传对读，诏文“如诸葛武侯、王丞相故事”与最终执行不符</td><td class="st"><span class="chip ok">成立</span></td><td><a href="#ch-4">→ 第四章</a></td></tr>
+<tr><td>淝水秦军“百万”是号称，前线兵力十余万</td><td>史料所记投鞭断流为夸饰；实际投入作战者为前锋与部分中军</td><td class="st"><span class="chip part">存疑</span></td><td><a href="#ch-5">→ 第五章</a></td></tr>
+<tr><td>孙恩起兵“旬日之间众至数十万”</td><td>史书对民变规模的记载普遍放大，可核的只有会稽等数郡响应与王凝之被杀</td><td class="st"><span class="chip part">存疑</span></td><td><a href="#ch-7">→ 第七章</a></td></tr>
+<tr><td>太原王氏无兵权，只能依附皇帝或宰相</td><td>王蕴一支以外戚附孝武帝，王坦之一支以王妃附司马道子，两家均无独立军事力量</td><td class="st"><span class="chip ok">成立</span></td><td><a href="#ch-6">→ 第六章</a></td></tr>
+</tbody></table></div>
+<p>事实层只有两处存疑，都是数字。<strong>这不是作者疏忽</strong>：他引用的是原始记载，用的时候已经加了“号称”两字。真正该警惕的是后来转述时把“号称”删掉的人。</p>
+<h2>二、框架层</h2>
+<div class="tw"><table>
+<thead><tr><th>框架</th><th>适用条件</th><th>今天的条件</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>变态论：门阀政治是皇权政治的变态、暂时、过渡</td><td>以“皇权至上”为公理，且能证明士族曾与皇权并排</td><td>学界主流接受“严格意义的门阀政治只存东晋”的分期；但“从结局定性”被指为线性史观</td><td class="st"><span class="chip ok">仍有效</span></td></tr>
+<tr><td>三条件论：皇权不振、士族专兵、民族矛盾</td><td>士族手里须有不可替代的硬资源，“兵”是那个时代的形态</td><td>现代硬资源可以是组织、资金、选票、编制，“专兵”要抽象成“不可替代性”</td><td class="st"><span class="chip part">局部有效</span></td></tr>
+<tr><td>上下游均势带来七十余年和平</td><td>双方都承受不起决战，且外部压力常驻</td><td>均势能止战，不能止政：共治结构里职位分完、决策瘫痪是常态</td><td class="st"><span class="chip part">局部有效</span></td></tr>
+<tr><td>流民武装是门阀政治的军事地基</td><td>存在可被编制化的边缘武力，且中央无直属强兵</td><td>现代国家垄断暴力，私人武装要么被编制化，要么被清剿</td><td class="st"><span class="chip part">局部有效</span></td></tr>
+<tr><td>田庄经济是门阀的物质底盘</td><td>土地与荫客可以世袭，且能对抗朝廷的户口争夺</td><td>刘裕不学无文、没有田庄，照样建宋——经济是阶层的底盘，不是个人的通行证</td><td class="st"><span class="chip part">局部有效</span></td></tr>
+</tbody></table></div>
+<p>框架层没有一条标“失效”，这不是在挑好话说，是这套装置的抽象度足够高，换掉条件它还能用，只是用的时候必须补限定。</p>
+<p>真要说失效，失效的是它的<strong>子命题</strong>，而且不在主表里：<strong>“均势必然带来长期和平”</strong>。这句话在书的叙述里成立（东晋确实七十年无大战），一旦离开东晋的语境就不成立——黎巴嫩教派分权同样是均势，换来的是长期瘫痪。本稿把它放在框架层判“局部有效”，并在下面把它的失效条件写清楚，比在主表里挂一个红徽章诚实。</p>
+<h2>三、类比层</h2>
+<div class="tw"><table>
+<thead><tr><th>类比</th><th>成立的部分</th><th>不成立的部分</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>门阀共治 ↔ 黎巴嫩教派分权（1943 年立规）</td><td>名义主权者与实权分离，最高职位按集团分配，谁都吃不掉谁</td><td>黎巴嫩没有一位“共治的皇帝”，也没有一个常驻的外部统一压力</td><td class="st"><span class="chip ok">适用</span></td></tr>
+<tr><td>士族专兵 ↔ 现代组织资源（日本自民党派阀、伊拉克 PMF 编制化）</td><td>谁掌握别人提供不了的资源，谁就能上桌；编制给了，忠诚未必跟着走</td><td>武力可直接反噬，组织资源只能间接施压</td><td class="st"><span class="chip ok">适用</span></td></tr>
+<tr><td>门阀 ↔ 平台（圈占—收租—设门槛）</td><td>先占资源、再收租金、最后把准入资格制度化</td><td>平台可被监管拆分，门阀不能；门阀的控制权靠血缘，平台靠股权</td><td class="st"><span class="chip part">待观察</span></td></tr>
+<tr><td>长江天险、上下游通道决定权力格局</td><td>冷兵器时代水运决定兵力投送速度，京口、襄阳的价值由此而来</td><td>铁路、航空、导弹时代，地理不再是权力枢纽</td><td class="st"><span class="chip no">不适用</span></td></tr>
+</tbody></table></div>
+<p>第四行是全书唯一一处明确过时的判断。它过时得干脆，反而好用：凡是靠地形解释权力分配的说法，都要先问一句“投送技术变了没有”。</p>
+<h2>四、接受史</h2>
+<p><strong>出版与评价</strong><span class="ev e1">硬</span>。《东晋门阀政治》1989 年由北京大学出版社初版。1992 年 10 月，日本《东方》第 139 号刊出川合安的介绍，题为《划时期的东晋政治史研究》；1993 年，祝总斌在《历史研究》第 1 期发表书评，称其为“理论创造和细致考订两者有机结合的一个典范”；台湾刘增贵在《新史学》第 1 卷第 2 期撰文，说它“超越了以往以婚宦论士族的方式”。一本书在专业圈里持续走高三十余年，是少见的现象。</p>
+<p><strong>与日本贵族制论的对话</strong><span class="ev e1">硬</span>。此书很少提“贵族”二字，也不摆理论姿态，但它被日本学者读成中国学界对六朝贵族制论的正面回应。田余庆 2013 年接受访谈时把话说透了：把皇权这个因素过度淡化，只看几家门阀在台上活动，“这样就出现了中西无别的所谓贵族政治”。</p>
+<p><strong>反方一：条理太清</strong><span class="ev e1">硬</span>。胡宝国 2012 年的书评给了一个很客气的保留：田余庆“没有预设什么，只是一心一意地寻找历史内部真正存在的线索”，但细读下来，“论条理，未免过于清晰，反而让人有一点生疑”。他怀疑的是：材料真能自己长出这么整齐的线索吗？</p>
+<p><strong>反方二：从结局定性</strong><span class="ev e1">硬</span>。侯旭东 2020 年的批评更系统：书的章节标题本身就在定性——“门阀政治的终场”“掘墓人”“变态”，都是从结局回望，再拿这个定性去反观形成过程，于是不合定性的材料被压低。他举的例子很具体：司马睿称帝后重用刘隗、刁协，行“刻碎之政”，试图重振皇权，只因王敦起兵才失败。这段断裂在书里被“连续性”盖过去了。</p>
+<p><strong>争点三：流民要素的首创权</strong><span class="ev e2">软</span>。有研究认为“皇权、士族、流民三大集团”的框架承自陈寅恪《魏晋南北朝史讲演录》；也有学者认为流民这一要素是田余庆的独立发现，因为《讲演录》1987 年才出版，而田著此前已交付出版社。这一条证据链不完整，只能挂着。</p>
+<p>值得注意的是，田余庆自己的态度比他的结论温和得多。他说对古史的理论思维“越入老年越能领会宋儒所说'善未易明，理未易察'的道理，未敢轻信，未敢多言”，不常用“研究”而好用“探索”。一个把“变态”讲得那么确定的人，私下里对确定性是有戒心的。</p>
+<h2>五、带走的问题</h2>
+<p>如果“共治”总以皇权回收告终，那么判断一个共治结构是<strong>过渡</strong>还是<strong>稳态</strong>，看什么？</p>
+<p>这本书给了三个可以带走的观察点：</p>
+<ol>
+<li><strong>硬资源能不能继承</strong>。东晋的兵权在门户，但兵是将领的私兵，父死子继要经过朝廷任命，一断就散。能被继承的只有土地与官位，这两样都捏在皇权手里。</li>
+<li><strong>外部压力是否常驻</strong>。淝水一胜，北方压力骤减，共治的第一根支柱就松了。所有靠外敌黏合的联盟，都要问一句“敌人消失之后呢”。</li>
+<li><strong>名义主权者能否重建官僚系统</strong>。孝武帝兴儒学、用寒人，就是在做这件事；他失败了，因为他没有兵，也没有钱。刘裕做成了，因为他先有兵。</li>
+</ol>
+<p>三问过完，多半能判。判不出的，多半是这三条各自成立一半——那才是真正难的历史时刻。</p>
+<h2>六、可改的正文</h2>
+<p>给未来版本的三条批注：</p>
+<ol>
+<li><strong>第七章结尾太快</strong>。“易制”到“易姓”之间，刘裕与刘毅、谢混、司马休之的具体博弈被压缩成几句，读者看不到他怎么把军功转成制度。这一节该补三千字。</li>
+<li><strong>后论第五、六节需要一句分层说明</strong>。经济讲阶层，文化讲个人，这层意思书里有，但没写成一句话，容易被读成经济决定论。</li>
+<li><strong>自序该给“变态”一条可操作的判据</strong>。比如：士族是否同时掌握兵权与选官权。两项俱备是门阀政治，只有一项是士族专权，两项俱无是皇权独治。有了这条，全书的分期就从史感变成了可检验的命题。</li>
+</ol></div></section><section class="sec" id="sec-terms"><div class="sechead"><span class="num">06</span><h2>术语</h2><p class="dek">只在正文用到时才收</p></div><div class="body"><p>只收正文用到过的。每条给一句人话，再给严格一点的解释。</p>
+<h2>一、身份与门户</h2>
+<div class="tw"><table>
+<thead><tr><th>术语</th><th>一句人话</th><th>严格一点</th></tr></thead>
+<tbody>
+<tr><td>门阀政治</td><td>皇帝坐着，几家大户分权办事</td><td>士族与皇权平行、皇位保留而皇帝垂拱的政治形态。田余庆限定为东晋一朝</td></tr>
+<tr><td>门户</td><td>一家人在政治上的分量</td><td>以婚、宦、家学、乡里为基础的家族政治地位，可以追认，也可以伪造</td></tr>
+<tr><td>侨姓／吴姓</td><td>过江来的／本地老的</td><td>侨姓指永嘉后南渡的北方士族，吴姓指江东本土大族。东晋前期两姓争的是官位与土地</td></tr>
+<tr><td>次等士族</td><td>门第不够、又不算寒人</td><td>晚渡、门户浅、进不了建康核心圈层的家族，如琅邪孙氏、彭城刘氏</td></tr>
+<tr><td>婚宦</td><td>跟谁结亲、做什么官</td><td>衡量门第的两把尺。婚指通婚圈层，宦指起家官与清浊官的分途</td></tr>
+</tbody></table></div>
+<h2>二、制度与权力</h2>
+<div class="tw"><table>
+<thead><tr><th>术语</th><th>一句人话</th><th>严格一点</th></tr></thead>
+<tbody>
+<tr><td>士族专兵</td><td>兵是将领的，不是皇帝的</td><td>军队指挥权落在门户手中，朝廷只能给官号与粮饷，不能直接调遣</td></tr>
+<tr><td>摄政／辅政</td><td>代皇帝办事／帮皇帝办事</td><td>摄政可行皇帝权，辅政只是辅佐。简文帝遗诏把前者改成后者，桓温的合法性就此断掉</td></tr>
+<tr><td>九锡</td><td>篡位前的一道手续</td><td>天子赐权臣的九种礼器，受九锡是禅代的前置程序，不是荣誉</td></tr>
+<tr><td>易制／易姓</td><td>换制度／换皇帝</td><td>刘裕先重建皇权（易制），再代晋（易姓）。跳过第一步的人，如桓玄，坐不稳</td></tr>
+<tr><td>刻碎之政</td><td>抓着小事较真</td><td>司马睿用刘隗、刁协推行的严苛吏治，意在收回皇权，因王敦起兵而中断</td></tr>
+</tbody></table></div>
+<h2>三、地理与武力</h2>
+<div class="tw"><table>
+<thead><tr><th>术语</th><th>一句人话</th><th>严格一点</th></tr></thead>
+<tbody>
+<tr><td>流民帅</td><td>带着乡亲过江的武装头目</td><td>率乡里、部曲、坞堡武装南渡的北方豪帅，半独立，靠朝廷的官号与粮道维持</td></tr>
+<tr><td>北府兵</td><td>京口那支能打的兵</td><td>谢玄 377 年前后在京口、晋陵募流民组建，指挥权在谢氏，是下游的武力支柱</td></tr>
+<tr><td>雍州兵</td><td>襄阳那支兵</td><td>以雍州流民为主，镇襄阳，扼汉水，是上游的武力支柱，桓温起家即借此地</td></tr>
+<tr><td>京口</td><td>建康的东大门</td><td>今镇江，长江下游南岸，正当建康门户，聚集流民，兼有漕运之利</td></tr>
+<tr><td>乐属</td><td>免奴为兵的那批人</td><td>399 年司马元显发东土诸郡“免奴为客者”充兵役，兼犯士族与农民，直接引爆孙恩之乱</td></tr>
+</tbody></table></div>
+<h2>四、经济与观念</h2>
+<div class="tw"><table>
+<thead><tr><th>术语</th><th>一句人话</th><th>严格一点</th></tr></thead>
+<tbody>
+<tr><td>田庄（墅）</td><td>士族的大农场</td><td>集土地、佃客、部曲、作坊于一体的经济单位，是门阀的物质底盘</td></tr>
+<tr><td>占山护泽</td><td>把山林湖泽圈成自家的</td><td>士族封锢山泽与朝廷争户口、争资源，朝廷屡禁而不能止</td></tr>
+<tr><td>玄学／礼学</td><td>会说话／会办事</td><td>玄学是进入名士圈的准入证，礼学是齐家治事的实务能力。两者兼备者才能运转门阀政治</td></tr>
+<tr><td>清谈</td><td>坐着辩名理</td><td>以《老》《庄》《易》为题的辩论活动。它是文化资本，不是治理能力</td></tr>
+</tbody></table></div></div></section><section class="sec" id="sec-appendix"><div class="sechead"><span class="num">07</span><h2>附录</h2><p class="dek">公式、框架、延伸</p></div><div class="body"><h2>一、全书公式</h2>
+<p>田余庆的结论可以压成一行，虽然他自己从不这样写：</p>
+<p><strong>门阀政治 ＝ 皇权不振 × 士族专兵 × 民族矛盾</strong></p>
+<p>三个乘号不是装饰。任一条件归零，整个式子归零：</p>
+<ul>
+<li>皇权振作（孝武帝用儒生、收人望）→ 第一项变弱 → 士族退为依附者 <a href="#ch-6">→ 第六章</a></li>
+<li>士族失兵（太原王氏无兵权）→ 第二项归零 → 共治散架 <a href="#ch-6">→ 第六章</a></li>
+<li>民族压力解除（淝水之后北方大乱、南北反而少大战）→ 第三项变弱 → 谢氏主动交权 <a href="#ch-5">→ 第五章</a></li>
+</ul>
+<p>再加一条维持条件，用来解释它为什么能撑一百年：</p>
+<p><strong>寿命 ＝ 上下游均势 × 财政供养能力 × 人才供给</strong></p>
+<ul>
+<li>均势：京口与襄阳互相卡死，谁也不能速胜 <a href="#ch-2">→ 第二章</a></li>
+<li>供养：朝廷给得起官号与粮，流民帅才肯留在体制内 <a href="#ch-2">→ 第二章</a></li>
+<li>人才：通婚圈太窄，三四代之后无人可用，这一项最先坏 <a href="#ch-6">→ 第六章</a></li>
+</ul>
+<h2>二、三问卡</h2>
+<p>读任何一段权力结构，按序问三句。这张卡不限于东晋。</p>
+<ol>
+<li><strong>名义主权者是谁</strong>——谁坐在上面，谁被称作主。东晋的答案是司马氏，且这个名义不能换。</li>
+<li><strong>硬资源在谁手里</strong>——兵、粮、官位、选票、编制，那个时代最硬的是兵。答案是门户。</li>
+<li><strong>利益怎么分</strong>——官位怎么轮、田庄怎么占、赋税怎么分。答案是分赃，且必须留一线。</li>
+</ol>
+<p>三问之外补一问，用来判断稳不稳：<strong>这个平衡靠制度维持，还是靠某一方暂时吃不掉另一方。</strong> 东晋是后者，所以它稳而不固。</p>
+<h2>三、时间轴</h2>
+<div class="tw"><table>
+<thead><tr><th>年份</th><th>事件</th><th>意义</th></tr></thead>
+<tbody>
+<tr><td>307 前后</td><td>王衍布局“三窟”，王导随司马睿赴江东</td><td>共治的雏形</td></tr>
+<tr><td>317</td><td>司马睿在建康称晋王，次年称帝</td><td>门阀政治起点</td></tr>
+<tr><td>322</td><td>王敦初叛，攻入建康</td><td>士族特权不可侵犯</td></tr>
+<tr><td>324</td><td>王敦再叛，败死</td><td>皇位不可由一姓士族独吞</td></tr>
+<tr><td>327—329</td><td>苏峻之乱，建康陷落</td><td>集中权力必遭联合反制</td></tr>
+<tr><td>345</td><td>桓温接任荆州刺史</td><td>上游出现新的权力中心</td></tr>
+<tr><td>347</td><td>桓温灭成汉</td><td>军功换门第的路线成立</td></tr>
+<tr><td>369</td><td>枋头之败</td><td>军功路线断绝，转走废立</td></tr>
+<tr><td>371</td><td>废海西公，立简文帝</td><td>核选项，用后无退路</td></tr>
+<tr><td>373</td><td>桓温死，九锡未得</td><td>门阀体制拒绝独大</td></tr>
+<tr><td>377</td><td>谢玄在京口募北府兵</td><td>下游武力重建</td></tr>
+<tr><td>383</td><td>淝水之战</td><td>北方压力骤减，共治第一支柱松动</td></tr>
+<tr><td>385—388</td><td>谢安、谢玄相继去职去世</td><td>士族主动交出相权与兵权</td></tr>
+<tr><td>396</td><td>孝武帝死，司马道子专权</td><td>主相相持，士族降为依附者</td></tr>
+<tr><td>399</td><td>孙恩起兵，“乐属”政策引爆三吴</td><td>体制外武力登场</td></tr>
+<tr><td>402—403</td><td>桓玄入建康，代晋立楚</td><td>门阀内部的最后一次尝试，失败</td></tr>
+<tr><td>404—420</td><td>刘裕讨桓玄、灭南燕后秦，代晋</td><td>门阀政治终场</td></tr>
+</tbody></table></div>
+<h2>四、延伸</h2>
+<ul>
+<li>陈寅恪《魏晋南北朝史讲演录》：读田之前先读这本，才看得出他继承了什么、改掉了什么。</li>
+<li>祝总斌《评田余庆著〈东晋门阀政治〉》（《历史研究》1993 年第 1 期）：最权威的一篇书评，也是理解“考订与理论结合”这个评价的出处。</li>
+<li>侯旭东《告别线性历史观》：最有力的一篇批评，读它是为了知道这本书的边界在哪。</li>
+<li>胡宝国《我读〈东晋门阀政治〉》：一篇温和而锋利的书评，“论条理未免过于清晰”这句话值得反复想。</li>
+</ul></div></section>
+<footer>
+  本文是蒸馏笔记，不是原书替代。判定与证据标注为读者自查入口：<span class="ev e1">硬</span>可查文献或数据，<span class="ev e2">软</span>印象式评论，<span class="ev e3">理</span>作者推理。<br>
+  引文均取自原书，转述处已标"转述"。
+</footer>
+</div>
+<div id="jump">
+  <div class="panel" id="jumpPanel"></div>
+  <div class="row">
+    <button id="btnToc" title="章节目录（Esc 关闭）">目录</button>
+    <button id="btnTop" title="回到顶部">↑</button>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar'),
+      jump=document.getElementById('jump'),
+      panel=document.getElementById('jumpPanel'),
+      btnToc=document.getElementById('btnToc'),
+      btnTop=document.getElementById('btnTop'),
+      toc=document.querySelector('nav.toc');
+  var chs=[].slice.call(document.querySelectorAll('.chapter'));
+
+  // 把章节列表搬进浮动面板
+  var src=document.querySelector('nav.toc .tocch');
+  panel.innerHTML='<div class="ph">跳到</div>'+(src?src.innerHTML:'');
+  var links=[].slice.call(panel.querySelectorAll('a'));
+
+  // 章末换章
+  chs.forEach(function(ch,i){
+    function title(k){
+      var h=chs[k]&&chs[k].querySelector('h2');
+      return h?h.textContent.replace(/\s+/g,' ').trim():'';
+    }
+    var d=document.createElement('div');d.className='chnav';
+    d.innerHTML=
+      (i>0?'<a href="#'+chs[i-1].id+'"><span class="k">上一章</span>'+title(i-1)+'</a>':'<span></span>')+
+      (i<chs.length-1?'<a class="nx" href="#'+chs[i+1].id+'"><span class="k">下一章</span>'+title(i+1)+'</a>':'');
+    ch.appendChild(d);
+  });
+
+  // 当前位置
+  var cur=-1;
+  function mark(){
+    var y=window.scrollY+140,n=-1;
+    for(var i=0;i<chs.length;i++){ if(chs[i].offsetTop<=y) n=i; }
+    if(n===cur)return; cur=n;
+    links.forEach(function(a,k){a.classList.toggle('cur',k===n)});
+  }
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/Math.max(1,(h.scrollHeight-h.clientHeight));
+    bar.style.width=(p*100).toFixed(2)+'%';
+    jump.classList.toggle('on',h.scrollTop>520);
+    mark();
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  window.addEventListener('resize',mark);
+
+  btnTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  btnToc.addEventListener('click',function(e){
+    e.stopPropagation();
+    var opening=!jump.classList.contains('open');
+    jump.classList.toggle('open',opening);
+    if(opening){
+      mark();
+      var c=panel.querySelector('a.cur');
+      if(c&&c.scrollIntoView) c.scrollIntoView({block:'nearest'});
+    }
+  });
+  document.addEventListener('click',function(e){
+    if(jump.classList.contains('open')&&!jump.contains(e.target)) jump.classList.remove('open');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') jump.classList.remove('open');
+  });
+  panel.addEventListener('click',function(e){
+    if(e.target.closest('a')) jump.classList.remove('open');
+  });
+
+  window.addEventListener('beforeprint',function(){
+    document.querySelectorAll('details').forEach(function(d){d.open=true});
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');
+    if(!a)return;
+    var el=document.getElementById(a.getAttribute('href').slice(1));
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+})();
+</script>
+</body>
+</html>

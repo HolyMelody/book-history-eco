@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>置身事内 · 蒸馏笔记</title>
+<style>
+:root{
+  --ink:#1c1a17; --ink2:#3f3a33; --muted:#7d7568; --line:#e2dbcf;
+  --paper:#f7f3ea; --card:#fffdf8;
+  --ok:#3f6b4f; --part:#a1742a; --no:#9c4632;
+  --accent:#5a4a38;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:17px/1.85 "Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;opacity:.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px 96px}
+
+/* 封面 */
+.cover{
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  padding:96px 0 68px;
+  background:linear-gradient(160deg,#211d18,#3a3128 60%,#4a3d2e);
+  color:#f4ecdd; position:relative; overflow:hidden;
+}
+.cover-in{max-width:760px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.cover:after{
+  content:"";position:absolute;right:-80px;top:-60px;width:320px;height:320px;
+  border:1px solid rgba(244,236,221,.16);border-radius:50%;
+}
+.cover .kicker{
+  font:600 12px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:.34em;text-transform:uppercase;color:#c9b48d;margin-bottom:26px;
+}
+.cover h1{
+  font-size:44px;line-height:1.24;margin:0 0 18px;font-weight:600;letter-spacing:.04em;
+  max-width:640px;
+}
+.cover .by{font:400 15px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;color:#cbbfa8;letter-spacing:.08em}
+.cover .formula{
+  margin-top:34px;padding-top:20px;border-top:1px solid rgba(244,236,221,.2);
+  font:400 15px/1.9 "PingFang SC","Microsoft YaHei",sans-serif;color:#e4d6bd;max-width:660px;
+}
+.cover .stamp{
+  margin-top:30px;font:400 12px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;
+  color:#9d907a;letter-spacing:.14em;
+}
+
+/* 目录 */
+nav.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:22px 26px;margin-bottom:56px;
+  font:400 14px/2 "PingFang SC","Microsoft YaHei",sans-serif;
+}
+nav.toc b{display:block;font:600 12px/1.6 "PingFang SC",sans-serif;letter-spacing:.2em;color:var(--muted);margin-bottom:10px}
+nav.toc a{color:var(--ink2);text-decoration:none;margin-right:18px;white-space:nowrap;border-bottom:1px solid transparent}
+nav.toc a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.tocch{margin-top:12px;padding-top:12px;border-top:1px dashed #e6ddc9;font:400 13px/2 "PingFang SC","Microsoft YaHei",sans-serif}
+.tocch a{color:#5f574b;text-decoration:none;margin-right:16px;white-space:nowrap;border-bottom:1px solid transparent}
+.tocch a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* 区块 */
+.sec{margin:0 0 72px}
+.sechead{display:flex;align-items:baseline;gap:14px;margin:0 0 26px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sechead .num{font:600 12px/1 "PingFang SC",sans-serif;color:var(--muted);letter-spacing:.2em}
+.sechead h2{font-size:23px;margin:0;font-weight:600;letter-spacing:.03em}
+.sechead .dek{margin:0 0 0 auto;font:400 12.5px/1.6 "PingFang SC",sans-serif;color:var(--muted);text-align:right}
+
+/* 正文 */
+.body p{margin:0 0 .95em;text-align:justify;text-justify:inter-ideograph;line-break:strict;word-break:normal;hanging-punctuation:allow-end}
+.body h2{
+  font-size:20px;font-weight:600;margin:2.2em 0 .7em;letter-spacing:.02em;
+  color:var(--ink);padding-bottom:8px;border-bottom:1px solid #eee6d8;
+}
+.body h2:first-child{margin-top:0}
+.body h3{
+  font-size:18px;margin:2em 0 .7em;font-weight:600;color:var(--ink);
+  padding-left:11px;border-left:3px solid var(--accent);
+}
+.body h4{font-size:16px;margin:1.5em 0 .5em;color:var(--ink2);font-weight:600}
+.body strong{font-weight:600;color:#151310}
+.body a{color:var(--accent);text-decoration:none;border-bottom:1px solid #d8cbb4;white-space:nowrap}
+.body code{font:13px/1.6 "SFMono-Regular",Consolas,monospace;background:#efe8da;padding:1px 5px;border-radius:3px}
+.body ul,.body ol{margin:0 0 1em;padding-left:1.3em}
+.body li{margin:.3em 0}
+.body blockquote{
+  margin:1.4em 0;padding:14px 20px;background:#f0e9db;border-left:3px solid #c8b795;
+  color:var(--ink2);font-size:16px;border-radius:0 4px 4px 0;
+}
+.body hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+
+/* 表格 */
+.tw{overflow-x:auto;margin:1.3em 0}
+table{border-collapse:collapse;width:100%;font:400 14.5px/1.7 "PingFang SC","Microsoft YaHei",sans-serif}
+th{
+  text-align:left;padding:9px 12px;background:#efe8da;color:var(--ink2);
+  font-weight:600;font-size:13px;letter-spacing:.04em;border-bottom:1px solid #ddd2bd;
+}
+td{padding:10px 12px;border-bottom:1px solid #eee6d8;vertical-align:top}
+tr:hover td{background:#fbf7ee}
+td.st{white-space:nowrap}
+
+/* 徽章 */
+.chip{
+  display:inline-block;padding:1px 9px;border-radius:11px;font-size:12.5px;line-height:1.8;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap;
+}
+.chip.ok{color:var(--ok);background:#e6efe6;border:1px solid #c6dbcb}
+.chip.part{color:var(--part);background:#f6ecd8;border:1px solid #e4d0a8}
+.chip.no{color:var(--no);background:#f6e3de;border:1px solid #e2c0b6}
+.ev{
+  display:inline-block;min-width:1.5em;text-align:center;margin-left:2px;
+  font:400 10.5px/1.6 "PingFang SC",sans-serif;padding:0 3px;border-radius:3px;vertical-align:1px;
+}
+.ev.e1{color:#3f6b4f;border:1px solid #bdd2c2}
+.ev.e2{color:#7d6b45;border:1px solid #d8c9a5}
+.ev.e3{color:#5b6270;border:1px solid #c6ccd6}
+.star{color:#b98c3a;font-size:12px}
+
+/* 章节卡 */
+.chapter{
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:4px;padding:30px 32px 26px;margin:0 0 34px;
+}
+.chapter .ctitle{
+  display:flex;align-items:baseline;gap:12px;font-size:20px;font-weight:600;
+  margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid #eee6d8;letter-spacing:.02em;
+}
+.chapter .cnum{font:600 12px/1 "PingFang SC",sans-serif;color:var(--muted);letter-spacing:.18em}
+.wtag{
+  margin:-10px 0 20px;font:400 11.5px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;
+  color:#9a8c74;letter-spacing:.14em;text-transform:uppercase;
+}
+
+/* 契约卡 */
+.contract{background:#f1ebdd;border:1px solid #e0d4bc;border-radius:5px;padding:8px 24px 18px}
+.contract table{font-size:14px}
+.contract th{background:transparent;border-bottom:1px solid #d8c9ad;color:#6d5f49}
+.contract td:first-child{width:1%;white-space:nowrap;color:#6d5f49;font-size:13px;letter-spacing:.04em}
+
+/* 自测折叠 */
+details.ans{
+  margin:.9em 0 1.2em;padding-left:0;
+}
+details.ans summary{
+  display:inline-block;cursor:pointer;
+  font:400 12.5px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;color:#7d6234;
+  background:#f3ebda;border:1px solid #e2d3b6;border-radius:13px;
+  padding:2px 12px;list-style:none;letter-spacing:.06em;transition:.15s;
+}
+details.ans summary:hover{background:#eee2c9}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary:after{content:"　展开";font-size:11px;color:#a08a5f}
+details.ans[open] summary:after{content:"　收起"}
+details.ans .a{font-size:15.5px;color:var(--ink2);padding:8px 0 0 14px;border-left:2px solid #d8c9ad;margin-top:8px}
+
+/* 页脚 */
+footer{
+  border-top:1px solid var(--line);margin-top:40px;padding-top:22px;
+  font:400 12.5px/1.9 "PingFang SC",sans-serif;color:var(--muted);
+}
+/* 悬浮导航：读到中段也能一步回目录、换章 */
+#jump{position:fixed;right:24px;bottom:24px;z-index:80;display:none;flex-direction:column;align-items:flex-end;gap:9px}
+#jump.on{display:flex}
+#jump .panel{
+  display:none;max-height:min(56vh,430px);overflow:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:9px 6px;box-shadow:0 10px 30px rgba(60,48,32,.14);min-width:200px;
+  font:400 13.5px/1.95 "PingFang SC","Microsoft YaHei",sans-serif;
+}
+#jump.open .panel{display:block}
+#jump .panel .ph{
+  font:600 11px/1.6 "PingFang SC",sans-serif;letter-spacing:.2em;color:var(--muted);
+  padding:0 12px 6px;
+}
+#jump .panel a{
+  display:block;color:var(--ink2);text-decoration:none;padding:2px 12px;
+  border-left:2px solid transparent;white-space:nowrap;
+}
+#jump .panel a:hover{background:#f3ebda;color:var(--accent)}
+#jump .panel a.cur{color:var(--accent);border-left-color:var(--accent);background:#f7f1e3}
+#jump button:focus-visible,#jump .panel a:focus-visible{outline:2px solid #c9b48d;outline-offset:2px}
+.chapter,.sec{scroll-margin-top:28px}
+#jump .row{display:flex;gap:8px}
+#jump button{
+  font:400 13px/1 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink2);
+  background:var(--card);border:1px solid var(--line);border-radius:17px;padding:10px 15px;
+  cursor:pointer;box-shadow:0 3px 12px rgba(60,48,32,.08);letter-spacing:.04em;
+}
+#jump button:hover{border-color:#cbb994;color:var(--accent)}
+#jump button:active{transform:translateY(1px)}
+
+/* 章末换章 */
+.chnav{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+  margin-top:28px;padding-top:14px;border-top:1px dashed #e6ddc9;
+  font:400 13px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;
+}
+.chnav a{color:var(--muted);text-decoration:none;max-width:47%}
+.chnav a:hover{color:var(--accent)}
+.chnav a .k{display:block;font-size:11.5px;letter-spacing:.14em;color:#a89a83;margin-bottom:1px}
+.chnav a.nx{text-align:right;margin-left:auto}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px 72px}
+  .cover{padding:64px 0 48px}
+  .cover h1{font-size:30px}
+  .chapter{padding:22px 20px}
+  .sechead .dek{display:none}
+  nav.toc{padding:18px 18px}
+  nav.toc a{display:block;white-space:normal;margin:0}
+  .tocch a{display:block;white-space:normal;margin-right:0}
+  table{font-size:13.5px}
+  th,td{padding:8px 8px}
+  .contract{padding:4px 14px 12px}
+  .contract td:first-child{white-space:normal;width:62px;font-size:12px}
+  #jump{right:12px;bottom:12px}
+  #jump .panel{max-height:46vh;min-width:184px}
+  .chnav{font-size:12.5px}
+}
+
+@media print{
+  #bar,#top,nav.toc,#jump,.chnav{display:none}
+  body{background:#fff;font-size:11.5pt;line-height:1.72}
+  .cover{background:#fff;color:#000;margin:0 0 24pt;padding:0 0 18pt;border-bottom:2px solid #000;width:auto}
+  .cover-in{padding:0}
+  .cover h1{font-size:26pt}
+  .cover .kicker,.cover .by,.cover .formula,.cover .stamp{color:#333}
+  .cover:after{display:none}
+  .chapter{border:1px solid #ccc;border-left:3px solid #666;page-break-inside:avoid;background:#fff}
+  details.ans{border-left-color:#999}
+  details.ans summary{color:#444}
+  a{color:#000;text-decoration:none}
+  .sec{page-break-inside:auto}
+  h2{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header class="cover">
+  <div class="cover-in">
+  <div class="kicker">Book Distill · 蒸馏笔记</div>
+  <h1>置身事内</h1>
+  <div class="by">兰小欢</div>
+  <div class="formula">财政缺口 × 土地资本化 × 官员激励 ＝ 地方政府公司化，也等于它的债。</div>
+  <div class="stamp">按 book-distill v3 契约拆解 · 2026.12.08</div>
+  </div>
+</header>
+<div class="wrap">
+<nav class="toc"><b>目录</b><a href="#sec-contract">01 文体契约</a><a href="#sec-problem">02 作者的问题</a><a href="#sec-map">03 全书地图</a><a href="#sec-chapters">04 分章精读</a><a href="#sec-verdict">05 判定与争点</a><a href="#sec-terms">06 术语</a><a href="#sec-appendix">07 附录</a><div class="tocch"><a href="#ch-0">前言 从政府看经济</a><a href="#ch-1">第一章 地方政府的权力与事务</a><a href="#ch-2">第二章 财税与政府行为</a><a href="#ch-3">第三章 政府投融资与债务</a><a href="#ch-4">第四章 工业化中的政府角色</a><a href="#ch-5">第五章 城市化与不平衡</a><a href="#ch-6">第六章 债务与风险</a><a href="#ch-7">第七章 国内国际失衡</a><a href="#ch-8">第八章 总结：政府与经济发展</a><a href="#ch-9">结语 经济学家的提问方式</a></div></nav>
+<section class="sec" id="sec-contract"><div class="sechead"><span class="num">01</span><h2>文体契约</h2><p class="dek">先认定这是什么书，再决定怎么读</p></div><div class="body"><div class="contract"><div class="tw"><table>
+<thead><tr><th>字段</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>文体</td><td>机制政策型。大学讲义的写法，制度细节密集，数据带尾注，案例可查</td></tr>
+<tr><td>作者在跟谁吵</td><td>一、教科书里“政府干预即扭曲”的标准模型；二、两种简化叙事：把中国增长说成纯粹的市场自发秩序，或说成纯粹的国家资本主义；三、隐含的第三个对手是“中国特殊论”——他反复说别国也有产业政策，只是形式不同</td></tr>
+<tr><td>论证的主武器</td><td>制度细节＋数据＋案例。全书尾注引 260 多种文献，多数发表于 2010 年之后；案例选宽窄巷子、苏州工业园区、京东方、重庆地票这类能拆开看的</td></tr>
+<tr><td>段落律</td><td>机制档，单段 150–200 字。因果链超过三环就分层或编号，不靠“因此”串</td></tr>
+<tr><td>判定对象</td><td>三层齐全：经验判断（分税制导致土地财政）、理论框架（地方竞争解释增长与扭曲）、当下类比（像不像日本 1990、像不像美国次贷）</td></tr>
+<tr><td>篇幅预算</td><td>骨架 3 章（第二章财税、第三章投融资、第八章总结）各 1300–1600 字；肌理 5 章各 850–1000 字；前言与结语各 300 字；全书约 1.2 万字</td></tr>
+</tbody></table></div>
+<h2>为什么是这一档</h2>
+<p>这本书的句子本来就短。兰小欢给自己定过四条规矩：不讲没根据的话、不说听不懂的话、不掉书袋、不抖机灵。正文很少出现超过三行的段落。</p>
+<p>所以本稿不用叙事档的长段，反而要向“机制档”靠：一个机制讲完就断行，让读者能停下来算一遍账。它也不适合“结论单独成行”的教学档——这里的结论几乎都是条件句，单独拎出来会丢掉限定。</p>
+<h2>判定对象的分层</h2>
+<ul>
+<li><strong>事实层</strong>：数字与制度是否如他所述。这一层最容易过时，也最容易查。</li>
+<li><strong>框架层</strong>：那套机制还灵不灵。土地还在，抵押品的价格变了，链条就断在不同的地方。</li>
+<li><strong>类比层</strong>：他拿日本、美国、德国来比，比得对不对。这一层要判“适用／待观察／不适用”，且必须说清哪一段不适用。</li>
+</ul>
+<h2>本稿的三处取舍</h2>
+<ol>
+<li><strong>不按原书目录平均用力</strong>。第八章是理论收口，比第四、五、六章更该细读；第二章、第三章是全书发动机，必须详读。第四至七章是有血有肉的展开，读快一点不会漏。</li>
+<li><strong>判定表里的数字一律标年份</strong>。这本书的数据停在 2018–2019 年，2021 年之后地价、人口、关税全变了。不标年份，判定会变成打空靶。</li>
+<li><strong>接受史写两类反方</strong>：一类说它“只解释不批判”，一类说它“外行写给外行”。两条都不算学术驳论，但它们解释了这本书为什么会畅销，也解释了它为什么被误读。</li>
+</ol></div></div></section><section class="sec" id="sec-problem"><div class="sechead"><span class="num">02</span><h2>作者的问题</h2><p class="dek">他在跟谁吵，刀落在哪</p></div><div class="body"><h2>一、他在跟谁吵</h2>
+<p>第一个对手是教科书里的标准模型：政府是裁判，市场是球场，裁判下场踢球就是扭曲。这套模型有一套完整的推论——补贴会养出低效企业，管制会制造租金，产业政策注定失败。</p>
+<p>兰小欢不正面驳它。他换了一个问法：如果政府本来就是球场上的一方，那么“扭曲”这个词还有没有意义？书里那句开场白把立场说尽了——在我国，政府不但影响“蛋糕”的分配，也参与“蛋糕”的生产。既然是生产者，就不能只按裁判的标准去评价。</p>
+<p>第二个对手是两种简化叙事。</p>
+<p>一种把中国增长讲成市场的胜利：只要放开，民营经济自然长出来。另一种把中国增长讲成国家的胜利：集中力量办大事，所以能修高铁、建园区。两种讲法都省掉了中间那段——地方政府具体怎么筹钱、怎么征地、怎么招商、怎么背债。这本书的全部力气都花在那段上。</p>
+<p>第三个对手比较隐蔽，是“中国特殊论”。他反复举美国、日本、德国的例子：美国也搞产业政策、也操纵汇率、也保护本国产业，只是做得早、说得少。举这些例子不是为了比高低，是为了把“中国特色”还原成“发展阶段＋制度禀赋”，让它可比较、可讨论。</p>
+<h2>二、哪一刀是新的</h2>
+<p>别人写中国政府，写的是“体制”；他写的是“账本”。</p>
+<p>这一刀落在三件事上：钱从哪来、谁做决策、谁担风险。三件事一问，抽象的“政府主导”就变成了具体的机制——1994 年分税制把财权上收、事权下压，地方要办事就得找钱；找钱的合法渠道是卖地，卖地的前提是土地公有制和城市扩张；地把未来收益抵押出去，就有了城投和土地金融；城投要还钱，就得靠增长和地价继续涨。</p>
+<p>这条链一旦串起来，“中国模式”就不再是态度问题，而是资产负债表问题。</p>
+<p>可检验的一句话：<strong>地方政府的财政压力与土地的抵押能力，决定了中国城市化与工业化的速度与形状。</strong> 2021 年之后地价下行、出让收入腰斩，这句话正好被反向验证了一次——模式没有立刻消失，但换轨了：从卖新增地转向收储存量房、从土地抵押转向政府信用与再融资债。</p>
+<h2>三、他没说什么</h2>
+<p>第一处，中央那一侧写得很薄。</p>
+<p>全书的视角在地方：地方怎么筹钱、怎么竞争、怎么背债。中央为什么在某个节点放权、在另一个节点收权，书里只有制度描述，没有政治过程。读者会以为分税制是一次技术性调整，实际上它是一场中央与地方重新分配财权的谈判。</p>
+<p>第二处，成本的承担者被略过了。</p>
+<p>土地财政的效率账算得很细，分配账算得粗。房价由谁承担、农民在征地中拿到多少、代际之间转移了多少负担，这些在书里点到为止。他大概是有意为之——写分配就要写立场，而他承诺过只讲“是什么”和“为什么”。</p>
+<p>第三处，服务型政府的钱从哪来，没有答案。</p>
+<p>第八章说方向是从生产型转向服务型，也说民生支出九成以上靠地方。可地方的主体税种是什么？房产税推了多年没推开，消费税下划还在试点。这一环空着，整本书的处方就停在“应该转”，没到“怎么转”。</p>
+<p>第四处是时点。数据多截至 2018–2019 年，写作在 2020 年。2021 年之后的三件事——房价转头、人口转负、关税升级——都不在书里。这不是疏漏，是任何一本写当下的书都要付的代价。</p>
+<p>这四处空白，就是判定表的种子。</p></div></section><section class="sec" id="sec-map"><div class="sechead"><span class="num">03</span><h2>全书地图</h2><p class="dek">主线、承重论点、读法</p></div><div class="body"><blockquote>财政缺口 × 土地资本化 × 官员激励 ＝ 地方政府公司化，也等于它的债。</blockquote>
+<h2>主线</h2>
+<p>1994 年的分税制把收入往上收、把事权往下压。地方要修路、建园区、办教育，钱却不够，只能自己想办法。想的办法就是土地：先低价供工业地招商，再限量供商住地抬价，然后把未来的土地收益抵押给银行，撬动十倍于财政收入的信贷。</p>
+<p>这套机制跑起来极其有效。二十年里中国建成了世界最大的制造业体系和最大规模的城市基础设施。它同时也生产了三样东西：过剩的产能、被压住的消费、还不完的债。</p>
+<p>兰小欢的判断是阶段论的：这套模式在工业化初期是发动机，在市场成熟期是负担。同一个政府角色，换个阶段，作用就反过来。</p>
+<h2>承重论点（只列五条）</h2>
+<ol>
+<li><strong>事权与财权错配是发动机</strong>。分税制之后，地方承担了大部分支出责任，却拿不到与之匹配的税源，缺口逼出了土地财政。<a href="#ch-2">→ 第二章</a></li>
+<li><strong>土地是抵押品，不是收入</strong>。卖地收入是一次性的，把未来收益资本化才是杠杆的关键。土地财政与土地金融是两件事，后者才是债务的源头。<a href="#ch-3">→ 第三章</a></li>
+<li><strong>地方竞争是双重激励</strong>。官员晋升与经济表现挂钩，市场竞争又约束官员——这套“官场+市场”体制，是发动机也是风险源：不倒闭、零和、任期短。<a href="#ch-8">→ 第八章</a></li>
+<li><strong>后果是三件套</strong>。投资过剩、消费不足、债务累积，三者同源：资源在政府与企业手里，不在居民手里。<a href="#ch-5">→ 第五章</a>、<a href="#ch-7">→ 第七章</a></li>
+<li><strong>阶段决定角色</strong>。生产型政府靠组织学习追赶，服务型政府靠投资于人。技术到了前沿，学习模式就失效，“后发优势”变成“后发劣势”。<a href="#ch-8">→ 第八章</a></li>
+</ol>
+<h2>权重图</h2>
+<div class="tw"><table>
+<thead><tr><th>档</th><th>章</th><th>篇幅</th><th>为什么是这一档</th></tr></thead>
+<tbody>
+<tr><td>骨架</td><td>第二章 财税与政府行为</td><td>1500 字</td><td>分税制是全书的分水岭，后面的所有机制都从这里长出来</td></tr>
+<tr><td>骨架</td><td>第三章 政府投融资与债务</td><td>1500 字</td><td>土地金融是债务的源头，也是全书最容易被误读的一章</td></tr>
+<tr><td>骨架</td><td>第八章 总结</td><td>1600 字</td><td>理论收口：官场＋市场、阶段论、服务型转型</td></tr>
+<tr><td>肌理</td><td>第一章 地方政府的权力与事务</td><td>850 字</td><td>事权怎么分、信息在谁手里</td></tr>
+<tr><td>肌理</td><td>第四章 工业化中的政府角色</td><td>950 字</td><td>京东方与光伏：政府投资的四个条件</td></tr>
+<tr><td>肌理</td><td>第五章 城市化与不平衡</td><td>950 字</td><td>房价、户籍、贫富差距，一条链</td></tr>
+<tr><td>肌理</td><td>第六章 债务与风险</td><td>950 字</td><td>258% 为什么不等于危机</td></tr>
+<tr><td>肌理</td><td>第七章 国内国际失衡</td><td>950 字</td><td>消费不足怎么变成贸易战</td></tr>
+<tr><td>略读</td><td>前言</td><td>300 字</td><td>交代视角：从政府看经济</td></tr>
+<tr><td>略读</td><td>结语</td><td>350 字</td><td>方法论四条，读完判定表再看</td></tr>
+</tbody></table></div>
+<p>配比约 5:4:1。骨架三章加起来占全书四成，因为它们构成一条完整的因果链；四至七章是把这条链放大到工业、城市、金融、外贸四个面上看，可以快读。</p>
+<h2>三条读法</h2>
+<p><strong>一、想知道房价为什么这样</strong>：第二章 → 第三章 → 第五章。看完能自己推一遍：地价、房贷、户籍三者怎么咬合。</p>
+<p><strong>二、想知道债务会不会爆</strong>：第三章 → 第六章 → 第八章。重点在第六章的“风险在内不在外”，以及它成立的条件。</p>
+<p><strong>三、想学他怎么搭分析框架</strong>：第一章 → 第八章 → 结语。先看事权怎么切，再看阶段论怎么用，最后看方法论四条。</p>
+<h2>必记的数字</h2>
+<ul>
+<li><strong>1994</strong>：分税制。财权上收、事权下压的分水岭。</li>
+<li><strong>89%</strong>：土地出让收入一度相当于地方一般公共预算收入的八九成。这是“土地财政”这个名字的由来。</li>
+<li><strong>258%</strong>：2018 年末中国债务／GDP。其中外债只占 14%，且多为人民币计价——<strong>风险在内不在外</strong>。</li>
+<li><strong>47%</strong>：投资占 GDP 的峰值，欧美长期在 20%–23%。超出消费能力的投资，会变成产能和债。</li>
+<li><strong>40% 上下</strong>：居民消费占 GDP 的比重，连续多年不到四成，美国接近七成。</li>
+</ul></div></section><section class="sec" id="sec-chapters"><div class="sechead"><span class="num">04</span><h2>分章精读</h2><p class="dek">骨架详读，肌理略读</p></div><div class="body"><article class="chapter" id="ch-0"><h2 class="ctitle">前言 从政府看经济</h2><p class="wtag">略读 · 约 300 字</p>
+<blockquote>本章回答：为什么讲中国经济，要从政府讲起，而不是从市场讲起？</blockquote>
+<p>作者给了一个很朴素的开场：在我国，政府不但影响“蛋糕”的分配，也参与“蛋糕”的生产。既然如此，讨论经济时把政府当成外生变量，等于把一个主要球员当成观众。</p>
+<p>这本书的写法也就定了：不评判政府该不该参与，只看它怎么参与——钱从哪来、谁做决定、谁承担后果。三问过一遍，很多争论会自己消解。</p>
+<p>写书的四条自律也值得记下：不讲没根据的话，不说听不懂的话，不掉书袋，不抖机灵。这四条解释了它为什么好读，也解释了它为什么在“批判性”上留了余地。</p></article>
+<article class="chapter" id="ch-1"><h2 class="ctitle">第一章 地方政府的权力与事务</h2><p class="wtag">肌理 · 约 850 字</p>
+<blockquote>本章回答：一个县的事权是怎么划出来的，为什么“上有政策、下有对策”几乎是必然？</blockquote>
+<h3>定位</h3>
+<p>全书的地基：先讲清地方政府手里有什么权、管什么事，后面谈钱才有落点。</p>
+<h3>机制</h3>
+<p>事权划分有三条经验规律。一是公共服务的边界效应：涉及的人越多，越该由上级管；只影响本地的，交给本地。二是信息成本：谁离信息近，谁做决定更省事。三是激励相容：让做事的人也有动力把事情做好。</p>
+<p>三条一摆，“属地管理”就顺理成章了。中央定目标、给政策，地方负责落地。好处是信息在本地，试错成本局部化；代价是地方有空间变通，“上有政策、下有对策”不是道德问题，是信息结构的产物。</p>
+<p>纵向之外还有横向。条条（部门）与块块（地方）互相牵制，同一件事往往要两个方向都点头。这套设计降低了犯错概率，也降低了办事速度。</p>
+<p>理解这一点，后面所有机制才好解释：地方之所以能搞土地财政、能办城投、能招商引资，前提是它手里既有事权，又有对本地资源的实际处置权。</p>
+<h3>一句判断</h3>
+<p>事权划分不是谁拍脑袋定的，是信息成本与激励相容逼出来的。想改变地方行为，改考核比改文件有效。</p></article>
+<article class="chapter" id="ch-2"><h2 class="ctitle">第二章 财税与政府行为</h2><p class="wtag">骨架 · 约 1500 字</p>
+<blockquote>本章回答：1994 年到底改了什么，为什么改完之后地方政府开始卖地？</blockquote>
+<h3>机制拆解</h3>
+<p>先看改之前。1985 到 1993 年实行财政包干：地方收多少、交多少，超额部分自己留。地方有劲头发展经济，中央却越来越穷——财政收入占 GDP 的比重、中央占全国财政收入的比重，两个都在往下掉。</p>
+<p>1994 年的分税制就是来收这两个比重的。税种分成中央税、地方税、共享税，增值税的大头归中央；设国税、地税两套机构；再用转移支付把一部分钱还回去。</p>
+<p>效果立竿见影：中央财政收入占比从两成多升到五成上下，宏观调控终于有钱可用。代价是地方：收入被上收，支出责任没减——教育、医疗、社保、基建，绝大多数要地方掏钱。</p>
+<p>缺口怎么补？三条路。一是靠中央转移支付，但这是“跑部钱进”，不确定。二是靠非税收入，收费、罚款，名声不好且有限。三是靠土地。</p>
+<p>土地这条路是 1998 年住房商品化之后才真正打开的。土地公有制让政府握有供应权，城市扩张让地价上涨，出让收入归地方。到 2018 年前后，土地出让收入相当于地方一般公共预算收入的八九成——“土地财政”这个名字就是这么来的。</p>
+<p>具体做法有两手。工业用地低价甚至零价供应，用来招商引资；商住用地限量供应，用来抬价。一降一升之间，地方同时拿到了政绩和收入。</p>
+<p>这套机制还有一个隐性后果：建设用地指标由中央分配、不能跨省交易。2003 到 2014 年，中西部用地供给占比从不足三成升到六成，人口却持续流向东部。结果是一边缺地、一边空地。</p>
+<h3>最脆弱处</h3>
+<p>“分税制导致土地财政”这条因果链，中间少了一环：土地出让收入归地方，是 1998 年住房制度改革与土地管理法修订共同确定的，不是分税制的直接结果。分税制提供的是动机，土地制度提供的是手段。</p>
+<p>这一环如果含糊，读者会以为只要改税制就能解决土地问题。实际上税制改了，只要土地供应权还在地方、房价还在涨，卖地的动力就还在。</p>
+<h3>一句原文</h3>
+<blockquote>政府不但影响“蛋糕”的分配，也参与“蛋糕”的生产。（前言）</blockquote>
+<p>这句话放在财税这一章最合适：收钱的方式，决定了政府做事的方式。</p>
+<h3>误解诊所</h3>
+<p>常见误读是把土地财政说成“地方政府靠卖地发财”。</p>
+<p>更准确的说法是：土地不是收入，是融资的起点。出让收入里很大一部分要用于征地拆迁、基础设施建设，纯剩的不多；真正让地方上瘾的是把地抵押出去换来的贷款——那是后面第三章的事。把土地财政理解成“卖地赚钱”，会低估它的杠杆性质，也会低估它退出的难度。</p>
+<h3>自测</h3>
+<ol>
+<li>分税制解决了中央的什么问题，又给地方留下了什么问题？</li>
+<li>为什么工业用地低价、商住用地高价？这一降一升各自换来什么？</li>
+<li>建设用地指标不能跨省交易，会造成什么后果？</li>
+<li>迁移：一家公司总部把利润收上去、把成本留给分公司，分公司会怎么应对？</li>
+</ol>
+<details class="ans"><summary>看答案</summary><div class="a">要点：①中央"两个比重"下降，地方收入上收而支出责任未减；②低价换招商与税基，高价换出让收入与抵押价值；③人口流入地缺指标、流出地指标闲置，房价与空城同时出现；④找非预算收入、变卖资产、加杠杆——与地方卖地同构。</div></details>
+<h3>收敛</h3>
+<p>分税制定下了“钱往上走、事往下压”的格局，土地制度给了地方一根杠杆。两者合起来，才有了后来二十年的城市化速度。</p></article>
+<article class="chapter" id="ch-3"><h2 class="ctitle">第三章 政府投融资与债务</h2><p class="wtag">骨架 · 约 1500 字</p>
+<blockquote>本章回答：地方政府不能直接向银行借钱，那城投公司是什么？债务是怎么滚起来的？</blockquote>
+<h3>机制拆解</h3>
+<p>法律上，地方政府不能自己发债、不能直接向银行借贷。可基建要钱，于是有了融资平台：地方出资设立城投公司，注入土地、股权，让它以企业身份去借。</p>
+<p>城投的信用不来自它的现金流——大多数城投的主营业务是亏的。信用来自两处：政府隐性担保，和土地的未来收益。银行看的不是报表，是“政府不会让它倒”。</p>
+<p>这就是土地金融：把土地未来的出让收入资本化，换成今天的贷款。宽窄巷子、苏州工业园区都是这么做的——先整理土地、修配套，地价涨了再出让，用出让收入还债，再拿新的地去做下一轮。</p>
+<p>链条转起来，城市面貌变得极快。代价是债务：2018 年前后融资平台债务约相当于 GDP 的四成，加上其他口径，地方政府隐性债务规模可观。</p>
+<p>风险不在总量，在结构。城投的还款来源有三：土地出让、财政补贴、借新还旧。前两项都依赖地价与增长，一旦地价停涨，第三条就成了唯一的路——而借新还旧只是把到期日往后推。</p>
+<p>2024 年 11 月的“6+4+2”方案就是这个逻辑的产物：6 万亿限额置换存量隐性债务，五年每年 8000 亿专项债用于化债，棚改隐性债务 2 万亿延期。目标是 2028 年前把隐性债务从 14.3 万亿压到 2.3 万亿。</p>
+<p>注意这次化债的性质：不是还钱，是换债——把高息、短期的城投债换成低息、长期的政府债。风险从企业资产负债表挪到政府资产负债表，期限拉长，利息降低，本金还在。</p>
+<h3>最脆弱处</h3>
+<p>“土地金融”这套解释默认了一个前提：地价长期上涨。这个前提在 2021 年之后失效了。</p>
+<p>出让收入从 2021 年的 8.7 万亿降到 2024 年的 4.87 万亿，减了四成多。抵押品缩水，银行收紧，城投的现金流立刻紧张。书里说的“风险不在总量在结构”，现在要补一句：结构里最脆弱的一环，是抵押品价格。</p>
+<h3>一句判断</h3>
+<p>城投不是企业，是政府的一只手；它的债不是企业债，是政府的或有负债。看不清这一点，就会把化债当成普通的债务重组。</p>
+<h3>自测</h3>
+<ol>
+<li>城投的信用到底来自哪里？为什么它的报表大多是亏的还能借到钱？</li>
+<li>土地财政与土地金融的区别是什么？哪一个才是债务的源头？</li>
+<li>2021 年之后城投的现金流为什么突然紧张？</li>
+<li>迁移：一个平台公司拿贷款去投产业基金，用本章框架指出风险点。</li>
+</ol>
+<details class="ans"><summary>看答案</summary><div class="a">要点：①政府隐性担保＋土地未来收益，银行看的不是现金流；②一个是收入，一个是把未来收入资本化做抵押，后者才是杠杆；③抵押品价格下行、出让收入腰斩，借新还旧的滚动被打断；④还款来源与投向的现金流不匹配，基金退出周期长于债务期限，形成期限错配。</div></details>
+<h3>收敛</h3>
+<p>土地金融把未来的地价折成今天的投资。一旦地价停涨，同一笔账就从资产变成负债——化债化的是期限，不是本金。</p></article>
+<article class="chapter" id="ch-4"><h2 class="ctitle">第四章 工业化中的政府角色</h2><p class="wtag">肌理 · 约 950 字</p>
+<blockquote>本章回答：政府投产业，什么时候投得对，什么时候一定错？</blockquote>
+<h3>定位</h3>
+<p>把前两章的财政与金融工具，放到产业上看它们怎么用。</p>
+<h3>机制</h3>
+<p>三种工具。一是直接投资，合肥投京东方是最常被举的例子：2008 年地方国资出手，之后又投半导体、新能源，2020 年合肥 GDP 破万亿。二是补贴与税收优惠，招商时最常见。三是政府引导基金，以母基金的方式撬动社会资本。</p>
+<p>成功的案例有共同点：技术路线清楚、市场足够大、政府能组织资源、补贴有退出安排。京东方做面板，技术是学来的，市场是现成的，地方能协调土地和资金，退出靠的是上市与股权增值。</p>
+<p>失败的案例也有共同点：技术路线赌错，或者需求是补贴造出来的。光伏早期一批企业就是如此——地方政府一哄而上，产能过剩，最后靠行业出清。</p>
+<p>所以判断政府投资好不好，不能只看结果，要看四个条件是否具备：技术可学习、需求可预期、组织能力够、退出有时限。四个条件缺一个，投得越多，亏得越多。</p>
+<h3>最脆弱处</h3>
+<p>这套条件清单是事后归纳的，用起来有循环论证的风险：成功的项目总能找出四个条件，失败的项目总能找出缺哪一个。</p>
+<p>真正的检验在于事前：能不能在投之前把这些条件写成可核的指标。书里没有给，因为它本来就不是操作手册。</p>
+<h3>一句判断</h3>
+<p>政府投资的边界不在“该不该投”，在“能不能退出”。能退出的补贴是产业政策，退不出的补贴是财政负担。</p></article>
+<article class="chapter" id="ch-5"><h2 class="ctitle">第五章 城市化与不平衡</h2><p class="wtag">肌理 · 约 950 字</p>
+<blockquote>本章回答：房价为什么这么贵，为什么人进城了却安不了家？</blockquote>
+<h3>定位</h3>
+<p>把土地与财政的机制，放大到城市与人的关系上。</p>
+<h3>机制</h3>
+<p>1998 年住房商品化之后，商品房均价二十年涨了 4.2 倍，一线城市十年翻两番。供需失衡是人为的：2006 到 2014 年，500 万以上人口的大城市人口增量占全国近四成，居住用地增量只占两成。</p>
+<p>建设用地指标由中央分配、不能跨省交易，进一步加剧错配：中西部供给多、需求少，东部反过来。结果是“东边干旱、西边浇水”——资本套完西部的政策红利，回东部炒房，当地只剩空园区和债。</p>
+<p>人也被钉住了。户籍与公共服务绑定，农民工进城打工却落不了户，孩子留在老家。2018 年城镇收入是农村的 2.7 倍，京沪人均可支配收入是黔甘藏的 3.5 倍。对比美国：各州 GDP 规模差得远，人均却接近——因为人能自由流动。</p>
+<p>贫富差距是第三层。基尼系数从 0.3 升到 0.47，最富 20% 占净资产 65%，最穷 20% 占 2%。绝对收入确实普惠，1988 到 2018 年所有人实际收入涨了 6 到 13 倍；但房产可以无损传承，人力资本受均值回归限制传不下去，财富差距就开始代际固化。</p>
+<p>重庆“地票”是一个反方向的尝试：农民进城后把宅基地复垦为耕地，换出建设用地指标卖给需要的地方，两亩净得约 35 万元，农户分 85%。供给跟着人口走，房价反而稳。</p>
+<h3>最脆弱处</h3>
+<p>“要素市场化能缩小差距”这个推论，隐含一个前提：放开流动之后，人真的会流向有效率的地方。可如果公共服务跟不上，人流动了也安不了家，改革红利会被房租和学位吃掉。</p>
+<h3>一句判断</h3>
+<p>城市化的核心不应该是土地，应该是人。增长解决了绝对贫困，没有自动解决相对不平等。</p></article>
+<article class="chapter" id="ch-6"><h2 class="ctitle">第六章 债务与风险</h2><p class="wtag">肌理 · 约 950 字</p>
+<blockquote>本章回答：债务占 GDP 258%，为什么不太可能重演美国次贷？</blockquote>
+<h3>定位</h3>
+<p>全书最容易被标题吓到的一章，也最需要看清结构。</p>
+<h3>机制</h3>
+<p>高负债经济有三个放大效应：债务没弹性（收入降了债一分不少）、收入弹性大、支出波动大。三者叠加成循环：资产价格跌、抵押物缩水、银行坏账、信贷收缩、企业断链、更多人失业、更多坏账。</p>
+<p>发达国家的教训来自金融自由化。1945 到 1970 年布雷顿森林体系下，全球只有两次银行危机；1980 到 2010 年，一百五十三次。银行的四个风险点：杠杆约二十倍、借短贷长的期限错配、六成贷款压在房地产、跨部门传导。</p>
+<p>中国的结构完全不同。2018 年末债务／GDP 258%，但外债只占 GDP 14%（安全线 20%），且大部分是人民币计价。分部门看：居民 54%、政府 51%、非金融企业 154%——企业是大头，而发达国家企业债普遍只有 58% 到 75%。</p>
+<p>企业债里又有三块：融资平台（约占 GDP 四成）、国企（负债激增而利润率下降）、房企（债务约占 GDP 75%，资产负债率近 80%）。银行端“银根连着地根”，影子银行“按下葫芦起瓢”。</p>
+<p>所以这本书的判断是：风险在内不在外。外债少、本币计价、资本账户有管制，三条都不沾危机的边；真正的风险是结构性的——土地金融模式失效，增长对冲不了利息，债就从“可控”滑向“不可控”。</p>
+<h3>最脆弱处</h3>
+<p>“内债不是债”这句话常被误引。内债确实不会引发国际收支危机，但它会挤占财政空间、挤压民间投资、压低潜在增速。日本的三十年就是内债可控、增长停滞的样本。</p>
+<p>书里说得很清楚：偿债三条路——增收、压支、卖资产——每一条都痛。痛不等于爆，但也不等于没事。</p>
+<h3>一句判断</h3>
+<p>债务不是问题，债务背后的增长模式才是。看债务要看它还债的来源：增速、地价、税收，这三样在同时变薄的时候，258% 才真的危险。</p></article>
+<article class="chapter" id="ch-7"><h2 class="ctitle">第七章 国内国际失衡</h2><p class="wtag">肌理 · 约 950 字</p>
+<blockquote>本章回答：消费为什么起不来，它又怎么变成了贸易战？</blockquote>
+<h3>定位</h3>
+<p>把前面所有机制的结果，摆到国际贸易的桌面上。</p>
+<h3>机制</h3>
+<p>居民消费占 GDP 长期不到四成，美国接近七成。拆开看是两件事：居民收入占 GDP 的比重从 70% 降到 60% 上下，储蓄率又升了约十个百分点。</p>
+<p>储蓄为什么高？三条都跟地方模式有关。计划生育之后“养儿防老”失效，只能自己攒；民生支出不足，教育医疗价格偏高，家庭被迫多存；房价上涨，首付和按揭挤占可支配收入。</p>
+<p>收入份额为什么降？工业化初期资本所得上升是规律，但“重资本轻人力”的招商模式加速了它——廉价土地、税收优惠、贷款贴息，都在鼓励企业多用机器少用人。</p>
+<p>消费不振，增长只能靠投资和出口。投资一度占到 GDP 的 47%（欧美长期 20% 到 23%），超出消费能力的投资变成产能，产能消化不了就出口，顺差堆起来。美国是镜像：逆差集中在美国，顺差集中在中国、欧洲和中东。</p>
+<p>就业叙事在这本书里被反转了一次。美国制造业就业占比从 1970 年代的 26% 降到个位数，中国入世后从 15% 降到 11%。政客把账算在中国头上，可就算把这 4 个百分点全算上，也只是技术进步这条大趋势里的一小段——同期制造业增加值占 GDP 一直稳在 13% 左右，人少了，产出没减。</p>
+<h3>最脆弱处</h3>
+<p>“国内失衡是根，国际冲突是果”这个判断，在 2018 年成立得很漂亮。2025 年的关税战把这个判断又验证了一次，但也暴露了它的局限：当冲突从关税升级到技术与矿产管制，它就不再只是“国内失衡”的函数，而有了独立的地缘逻辑。</p>
+<h3>一句判断</h3>
+<p>把资源从政府和企业手里转到居民手里，是这本书给的唯一处方。这句话说起来轻，做起来要动税制、动户籍、动土地。</p></article>
+<article class="chapter" id="ch-8"><h2 class="ctitle">第八章 总结：政府与经济发展</h2><p class="wtag">骨架 · 约 1600 字</p>
+<blockquote>本章回答：政府与市场到底该怎么配合，靠政府投资起飞的模式什么时候必须换挡？</blockquote>
+<h3>机制拆解</h3>
+<p>（一）地区间竞争怎么被引入政府。</p>
+<p>理论上有两条路：条条，中央按功能设部委、自上而下垂直调配，苏联模式；块块，中央定目标、放权地方、因地制宜竞争。毛泽东在《论十大关系》里说过“两个积极性比一个积极性好得多”。</p>
+<p>改革后走的是块块：属地管理加地方竞争。信息在地方手里，政策实验失败了代价局部化，成功了可以推广。1980 年设经济特区时特意不叫“特区”，就是为了压低政治阻力。</p>
+<p>块块有个前提：各地工业基础不能差太多，否则资源会向绝对优势地区集聚，劣势地区永远追不上。三线建设恰好补上了这一环——1964 年起十年间把四成工业投资投向中西部，三线地区工业固定资产增加 4.3 倍。乡镇企业后来能“离土不离乡”，靠的就是这份分散的工业底子。</p>
+<p>“官场+市场”体制有三个特点：官员晋升与经济表现挂钩；市场竞争约束官员，资本和人才可以走；经济反馈随官员升迁扩散，中央领导大多有多年地方主官经历。</p>
+<p>它也有三个差别，与真正的企业竞争不同：地方政府不会倒闭，没有淘汰；官员升迁是零和博弈，容易地方保护、以邻为壑；任期短，新官不理旧账，刺激大干快上。</p>
+<p>（二）政府本身也要发展。</p>
+<p>瓦格纳法则：越富裕的国家，政府占比越大。因为教育、医疗、社保、养老的需求随收入增长，政府还要充当全球化冲击的保险。</p>
+<p>产权保护同理。对发达国家它是前提，对发展中国家更可能是结果：19 世纪末美国工伤案四成无赔偿，政府安全管制先起来补位，法制才慢慢建起来。征税能力也是建出来的：2001 年违规发票占稽核进项的 8.5%，金税工程电子化之后假发票基本消失。</p>
+<p>（三）阶段决定角色。</p>
+<p>发达国家走探索创新：分散决策、试错筛选。发展中国家走组织学习：把资源投进已知技术的学习。学习模式在追赶快，到了技术前沿就必须换——后发优势变后发劣势，说的就是这个转折。</p>
+<p>政策空间被两重约束锁死：制度约束（农村集体所有制催生乡镇企业，城市土地公有制加户籍催生土地财政）和利益约束（精英俘获；自由贸易整体得益不等于每个人得益，补偿不到位就长保护主义）。</p>
+<p>所以改革方向和改革过程是两回事。每一步都有人受益有人受损，渐进改革的缓冲会拖慢效率，但没有缓冲就没有成功的转型。</p>
+<h3>最脆弱处</h3>
+<p>服务型政府的钱从哪来，这一章没有回答。</p>
+<p>它说得很清楚：民生支出九成以上靠地方，分税制之后中国缺地方主体税种。可方案呢？房产税讨论多年未推进，消费税下划还在试点。2024 年非税收入 4.47 万亿、占一般公共预算收入 20.4%，民生类支出约 10.8 万亿、占 38%——方向在走，钱靠非税和调入资金硬撑。</p>
+<p>这一环空着，整本书的处方就停在“应该转”。</p>
+<h3>一句原文</h3>
+<blockquote>两个积极性比一个积极性好得多。（毛泽东《论十大关系》，书中引）</blockquote>
+<p>这句话是块块竞争的理论授权。它同时埋了一个伏笔：两个积极性要花钱养，钱从哪来，决定了这个体制能走多远。</p>
+<h3>误解诊所</h3>
+<p>常见误读是把“生产型政府”等同于计划经济。</p>
+<p>计划经济的两个特征——只有计划、否认市场，以及封闭——早就不存在了。这本书讲的生产型政府，是在市场经济里做事：征地、招商、补贴、投融资，用的都是市场工具，只是决策权在政府手里。看清这一点，才不会把“转型”理解成“退场”。</p>
+<h3>自测</h3>
+<ol>
+<li>块块竞争为什么比条条更能容错？</li>
+<li>“官场+市场”的三个特点与三个差别分别是什么？</li>
+<li>为什么产权保护对发展中国家更可能是结果而非前提？</li>
+<li>迁移：一个企业内部搞“事业部竞争”，用本章框架预判会出现哪些副作用。</li>
+</ol>
+<details class="ans"><summary>看答案</summary><div class="a">要点：①信息在地方、试验局部化、失败代价不扩散；②特点是晋升挂钩、市场约束、经验扩散，差别是不倒闭、零和、任期短；③法条易写、执行能力要长期建，美国靠管制先行补位；④重复建设、内部保护、短期冲量、不担亏损。</div></details>
+<h3>收敛</h3>
+<p>政府不是市场的对手，也不是替代品，是市场的建设者。建设者的职责随阶段改变：从生产型换成服务型。</p></article>
+<article class="chapter" id="ch-9"><h2 class="ctitle">结语 经济学家的提问方式</h2><p class="wtag">略读 · 约 350 字</p>
+<blockquote>本章回答：放下全部机制，作者留下的方法论是什么？</blockquote>
+<p>四条。一是不预设二分法：不问政府还是市场，从信息、激励、资源禀赋往下推。二是具体问题具体分析：每个结论都绑在制度史和案例上。三是历史决定路径：政府握着土地、银行、大学，这是历史遗产，深度介入是必然不是选择。四是阶段决定角色：同一个角色，初期是发动机，成熟期是负担。</p>
+<p>他还提醒一件最容易被忘记的事：发展目标不等于发展过程。发达国家现在的做法，不一定是解决我们当下问题的办法；过去的成功经验，也可能是下一个陷阱。</p>
+<p>作者对经济学作用的定位很低：发现和提出问题，而不是给答案。他自己写书也要靠一点“幻觉”撑着——生活过得好一点，比大多数宏伟更宏伟。</p>
+<details class="ans"><summary>看答案</summary><div class="a">要点：四条方法论＋一个警告（目标≠过程）＋一句自嘲式的价值判断。</div></details></article></div></section><section class="sec" id="sec-verdict"><div class="sechead"><span class="num">05</span><h2>判定与争点</h2><p class="dek">分层判，不混判</p></div><div class="body"><p>三层分开判。事实层看数字与制度，框架层看机制还灵不灵，类比层看它跟别人比得像不像。</p>
+<h2>一、事实层</h2>
+<div class="tw"><table>
+<thead><tr><th>判断</th><th>关键依据</th><th>状态</th><th>出处</th></tr></thead>
+<tbody>
+<tr><td>分税制把中央财政收入占比抬到五成上下，地方支出责任未减</td><td>1994 年税种划分与两套税务机构；此后中央收入占比长期在四成五至五成五之间</td><td class="st"><span class="chip ok">成立</span></td><td><a href="#ch-2">→ 第二章</a></td></tr>
+<tr><td>2018 年末债务／GDP 258%，外债仅占 14%</td><td>外债低于 20% 的国际安全线，且大部分为人民币计价</td><td class="st"><span class="chip ok">成立</span></td><td><a href="#ch-6">→ 第六章</a></td></tr>
+<tr><td>居民消费占 GDP 长期不到四成</td><td>2010 年 39%，2024 年约 39.9%，连续多年未破四成</td><td class="st"><span class="chip ok">成立</span></td><td><a href="#ch-7">→ 第七章</a></td></tr>
+<tr><td>土地出让收入相当于地方一般公共预算收入的八九成</td><td>89% 是 2018 年前后的窄口径（本级一般公共预算）；若按全口径财政支出计算，比例明显更低</td><td class="st"><span class="chip part">存疑</span></td><td><a href="#ch-2">→ 第二章</a></td></tr>
+<tr><td>美国制造业就业占比从 1970 年代的 26% 降到个位数</td><td>同期制造业增加值占 GDP 稳定在 13% 左右，人减产出未减</td><td class="st"><span class="chip ok">成立</span></td><td><a href="#ch-7">→ 第七章</a></td></tr>
+<tr><td>“4 万亿”中中央出 1.18 万亿、地方配套 2.82 万亿</td><td>铁路固定资产投资两年内从 2500 亿冲到 7000 亿</td><td class="st"><span class="chip ok">成立</span></td><td><a href="#ch-6">→ 第六章</a></td></tr>
+</tbody></table></div>
+<p>存疑的那一条不是作者算错，是口径问题。土地出让收入与一般公共预算收入本是两本账，把它们相除得出的比例，怎么算都能得出一个吓人的数。读者要记住的是量级，不是小数点。</p>
+<h2>二、框架层</h2>
+<div class="tw"><table>
+<thead><tr><th>框架</th><th>适用条件</th><th>今天的条件</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>事权与财权错配催生土地财政</td><td>地方有土地供应权，城市在扩张，地价在涨</td><td>三条里前两条还在，第三条断了：出让收入从 2021 年 8.7 万亿降到 2024 年 4.87 万亿</td><td class="st"><span class="chip ok">仍有效</span></td></tr>
+<tr><td>土地财政→土地金融→城投债务</td><td>土地能持续升值，可作为抵押品滚动融资</td><td>抵押品价格下行，链条断在“卖地分成”这一环，改道收储与再融资债</td><td class="st"><span class="chip part">局部有效</span></td></tr>
+<tr><td>“官场+市场”：晋升激励＋市场约束</td><td>考核以经济指标为主，地方有资源处置权</td><td>考核已加入环保、债务、安全等约束，GDP 权重下降；但任期制、政府信用兜底的结构没变</td><td class="st"><span class="chip part">局部有效</span></td></tr>
+<tr><td>政府投资的四条件（技术可学、需求可期、组织能力、退出有时限）</td><td>产业处于追赶期，技术路线已知</td><td>追赶到前沿后，路线本身不确定，四条件里的第一条最难满足</td><td class="st"><span class="chip ok">仍有效</span></td></tr>
+<tr><td>生产型政府→服务型政府</td><td>存在地方主体税种，民生支出有稳定财源</td><td>方向被二十届三中全会接住，财源未解：2024 年非税收入占 20.4%，民生支出 96% 靠地方</td><td class="st"><span class="chip part">局部有效</span></td></tr>
+<tr><td>国内失衡是根，国际冲突是果</td><td>冲突主要沿着贸易与汇率传导</td><td>2025 年关税一度升至 125%，随后各退 91%，有效税率仍约 40%；冲突已扩到技术与矿产管制</td><td class="st"><span class="chip part">局部有效</span></td></tr>
+</tbody></table></div>
+<p>框架层没有一条彻底失效，原因很简单：这本书给的不是预测，是机制。机制不会因为一次事件失效，只会因为前提变化而收窄适用范围。</p>
+<p>真正收窄得最厉害的是第二条。土地金融这一整套，靠的是“抵押品永远涨”的隐性假设；这个假设在 2021 年之后不成立了。</p>
+<h2>三、类比层</h2>
+<div class="tw"><table>
+<thead><tr><th>类比</th><th>成立的部分</th><th>不成立的部分</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>中国当下 ↔ 日本 1990 年代</td><td>同样靠土地抵押撬动信贷，同样面临资产负债表收缩与内需不足</td><td>日本按揭负债率远高于中国，中国有资本账户管制、首付比例高、不良率低</td><td class="st"><span class="chip part">待观察</span></td></tr>
+<tr><td>中国债务 ↔ 美国次贷</td><td>都存在房地产与信贷的相互强化</td><td>美国是外债＋证券化＋跨境持有，中国是内债＋银行持有＋本币计价，传染路径不同</td><td class="st"><span class="chip no">不适用</span></td></tr>
+<tr><td>中国顺差 ↔ 德国出口导向</td><td>高储蓄、强制造、对美顺差，顺差本身不是病</td><td>德国靠工资与社保消化了内需，储蓄率只有 9% 到 10%；中国的消费被压住</td><td class="st"><span class="chip ok">适用</span></td></tr>
+<tr><td>地方债务风险 ↔ 温州、鄂尔多斯</td><td>房价与地价下行直接击穿抵押链，民间借贷先崩</td><td>这两个是区域样本，全国有转移支付与货币当局兜底</td><td class="st"><span class="chip ok">适用</span></td></tr>
+</tbody></table></div>
+<p>第二行值得多说一句。“中国会不会重演次贷”这个问题问错了：次贷危机的核心是杠杆嵌套与跨境持有，中国的债务链条短、嵌套浅、持有人主要是本国银行。真正该问的是日本式的问题——债不会爆，增长会不会停。</p>
+<h2>四、接受史</h2>
+<p><strong>出版与传播</strong><span class="ev e1">硬</span>。2021 年 8 月由上海人民出版社出版，首印一万册四天售罄，两个月内成为畅销书。书稿脱胎于作者在复旦大学与香港中文大学（深圳）的课程讲义；尾注引用文献 260 多种，多数发表于 2010 年之后；前勒口印了二维码，可下载与章节配套的课件。一本带学术尾注的经济书卖成这样，是那几年的一个现象。</p>
+<p><strong>被接受的方式</strong><span class="ev e2">软</span>。它最常被引用的不是某个结论，而是视角：不能脱离政府谈经济。《上海证券报》的书评把它概括成三个关键词——招商引资、土地财政、土地金融；豆瓣上流传最广的一篇长评标题是“健全的现实感是最宝贵的东西”。读者从这本书里拿走的，主要是一种看新闻的方法，不是一套政策主张。</p>
+<p><strong>反方一：只解释，不批判</strong><span class="ev e2">软</span>。一篇流传较广的书评说得很直接：本书重点在解释“是什么”和“为什么”，涉及“怎么办”时，写的也是“政府认为应该怎么办”，不是“作者认为应该怎么办”，因此“更多停留在解释，而缺少创见”，既不评政策优劣，也无法预测走向。</p>
+<p>这条批评成立，但要注意它是作者的选择，不是能力问题。他在访谈里说过，被问当下热点时常常回答“这方面我有知识缺口”。</p>
+<p><strong>反方二：外行写给外行</strong><span class="ev e2">软</span>。豆瓣上有读者自称体制内工作者，评价是“严重过誉”“既缺乏政府工作历练，又没有下苦功作深度观察”。这是个体意见，样本很小，但它代表了一类反应：书里的政府是一个机制化的政府，不是一群具体的人，做过具体工作的人会觉得它太干净。</p>
+<p><strong>作者自述的边界</strong><span class="ev e1">硬</span>。他在 2021 年的访谈里说了两句很关键的话：一是“合肥神话”难以复刻，金融工具要与地方发展阶段相适应；二是地方政府拿财政资金做高风险股权投资，本身财源有限，等不到监管自己就难以为继。这两句其实已经把后来几年的问题预告了。</p>
+<p><strong>一个判断</strong><span class="ev e3">理</span>。这本书的学术位置不在提出新理论，在把过去二十年分散的地方政府研究——财政、土地、投融资、产业政策——串成一条可讲给普通人听的链。它的价值是接口，不是结论。</p>
+<h2>五、带走的问题</h2>
+<p>土地这根杠杆拆了之后，地方政府拿什么做新的抵押品？</p>
+<p>书里没有答案，因为写书时这个问题还不紧迫。现在有三类候选，各自的约束很清楚：</p>
+<ol>
+<li><strong>数据与算力</strong>。政府掌握公共数据，能授权运营、能入股。约束是定价难、处置难，且一旦涉及个人信息，合规成本极高。</li>
+<li><strong>国企股权</strong>。可以划转、可以质押、可以分红。约束是优质资产早已划走（2019 年央企已完成 1.3 万亿元划转社保），剩下的多在公益类，现金流弱。</li>
+<li><strong>上级信用</strong>。法定债务、转移支付、政策性金融。约束是这条路本质上是把地方债转成中央债，用一次少一次，且会削弱地方自我约束。</li>
+</ol>
+<p>判断哪一种能接棒，看三条：能不能被定价、能不能被处置、能不能产生现金流。三条都满足的，才配当抵押品。</p>
+<p>这也是读这本书最实用的地方：它教的不是结论，是问法。</p>
+<h2>六、可改的正文</h2>
+<p>给未来版本的四条批注：</p>
+<ol>
+<li><strong>第三章该补一节“抵押品下行”</strong>。全章的推演建立在土地升值之上，2021 年之后这个前提破了，读者需要知道链条断在哪一环、断后怎么续。</li>
+<li><strong>第六章的“风险在内不在外”要加外部约束</strong>。内债可控的前提是利率低、汇率稳；2022 年之后中美利差倒挂、汇率承压，这个前提不再是常数。</li>
+<li><strong>第八章的服务型政府要单列财源方案</strong>。现在只说了方向，没说钱；地方主体税种这一节该独立成篇。</li>
+<li><strong>数据要整体更新到 2024 年</strong>。书里多数数据停在 2018–2019 年，判定表已经替读者做了这件事，但正文本身该有一版新数据。</li>
+</ol></div></section><section class="sec" id="sec-terms"><div class="sechead"><span class="num">06</span><h2>术语</h2><p class="dek">只在正文用到时才收</p></div><div class="body"><p>只收正文用到过的，按机制分组。</p>
+<h2>一、财政与土地</h2>
+<div class="tw"><table>
+<thead><tr><th>术语</th><th>一句人话</th><th>严格一点</th></tr></thead>
+<tbody>
+<tr><td>财政包干</td><td>地方交够定额，多的自己留</td><td>1985–1993 年的财政体制，地方超收留成，激励强，中央收入占比持续下滑</td></tr>
+<tr><td>分税制</td><td>税种分家，各收各的</td><td>1994 年改革：划分中央税、地方税、共享税，设国税与地税两套机构，配转移支付</td></tr>
+<tr><td>土地财政</td><td>靠卖地过日子</td><td>以国有土地使用权出让收入及相关税费支撑地方支出的财政形态，1998 年房改后成型</td></tr>
+<tr><td>土地金融</td><td>拿地当抵押去借钱</td><td>把土地未来收益资本化，通过融资平台取得信贷，规模远大于出让收入本身</td></tr>
+<tr><td>城投（融资平台）</td><td>政府办的公司，替政府借钱</td><td>地方政府出资设立、承担政府投资项目融资功能的国有企业，信用基于政府隐性担保</td></tr>
+<tr><td>土地出让收入</td><td>卖地的钱</td><td>国有土地使用权出让价款，属政府性基金预算，不计入一般公共预算</td></tr>
+</tbody></table></div>
+<h2>二、政府与市场</h2>
+<div class="tw"><table>
+<thead><tr><th>术语</th><th>一句人话</th><th>严格一点</th></tr></thead>
+<tbody>
+<tr><td>事权／财权</td><td>该谁办事／该谁收钱</td><td>事权是支出责任，财权是收入权。分税制把两者拆开，缺口由此产生</td></tr>
+<tr><td>属地管理</td><td>谁的地盘谁负责</td><td>以行政区域为界分配管理责任，信息成本低，但容易出现变通与保护</td></tr>
+<tr><td>官场＋市场</td><td>两套比赛同时进行</td><td>官员晋升与经济表现挂钩，同时受资本与人才流动的市场约束，两套激励叠加</td></tr>
+<tr><td>政府引导基金</td><td>政府出钱当母基金</td><td>财政资金出资设立基金，以参股方式撬动社会资本投向指定产业</td></tr>
+<tr><td>PPP</td><td>政府和企业合伙干项目</td><td>政府与社会资本合作，企业投资建设运营，政府按约定付费或给予特许</td></tr>
+</tbody></table></div>
+<h2>三、债务与金融</h2>
+<div class="tw"><table>
+<thead><tr><th>术语</th><th>一句人话</th><th>严格一点</th></tr></thead>
+<tbody>
+<tr><td>隐性债务</td><td>账上看不见的政府欠款</td><td>由政府担保或承担兜底责任、但不计入法定政府债务限额的债务，主要来自融资平台</td></tr>
+<tr><td>置换／化债</td><td>把高息短债换成低息长债</td><td>用政府债券置换存量隐性债务，降低利息、拉长期限，本金仍需偿还</td></tr>
+<tr><td>影子银行</td><td>银行之外放贷的</td><td>不受常规监管、具有信用中介功能的机构与业务，如信托、资管、委托贷款</td></tr>
+<tr><td>期限错配</td><td>短钱干长事</td><td>以短期负债支持长期资产，一旦滚动融资中断即出现流动性风险</td></tr>
+</tbody></table></div>
+<h2>四、发展与失衡</h2>
+<div class="tw"><table>
+<thead><tr><th>术语</th><th>一句人话</th><th>严格一点</th></tr></thead>
+<tbody>
+<tr><td>要素市场化</td><td>让人、地、钱自由流动</td><td>劳动力、土地、资本等要素按市场信号配置，减少户籍、指标、审批造成的分割</td></tr>
+<tr><td>国内大循环</td><td>自己生产自己消费</td><td>以国内需求为主要增长动力，前提是居民收入份额上升、消费能力提高</td></tr>
+<tr><td>后发优势／后发劣势</td><td>能抄作业／抄完了怎么办</td><td>追赶期可学习已知技术；到前沿后必须自主创新，学习模式反而成为束缚</td></tr>
+<tr><td>瓦格纳法则</td><td>越富政府越大</td><td>随收入增长，教育、医疗、社保等公共支出需求上升，政府支出占比随之提高</td></tr>
+</tbody></table></div></div></section><section class="sec" id="sec-appendix"><div class="sechead"><span class="num">07</span><h2>附录</h2><p class="dek">公式、框架、延伸</p></div><div class="body"><h2>一、两个公式</h2>
+<p>书里没有这样写，但机制可以压成两行：</p>
+<p><strong>地方可动用的钱 ＝ 税收分成 ＋ 转移支付 ＋ 土地出让 ＋ 平台借款</strong></p>
+<p>前两项由上级定，后两项由本地定。所以地方的自由度，几乎全在后两项上。这也解释了为什么一旦地价下行，地方会立刻转向国企收储与再融资债——那是在找“后两项”的替代品。</p>
+<p><strong>投资冲动 ＝ 增长考核 × 融资能力 × 任期长度</strong></p>
+<p>三个因子同时为正时，投资会远超需求。所以治投资过热，可以从任何一项入手：改考核、收紧融资、延长任期。现实里用得最多的是第二项，因为它见效快，但最不管用的是它，因为考核没变。</p>
+<h2>二、三问卡</h2>
+<p>读任何一条地方政策，先问三句：</p>
+<ol>
+<li><strong>钱从哪来</strong>——税收、转移支付、卖地、平台借，四条路各有各的代价。</li>
+<li><strong>谁做决策</strong>——是上级定的目标，还是本地算的账；是任期内的政绩，还是跨期的负担。</li>
+<li><strong>谁担风险</strong>——企业、银行、政府、还是居民。风险落在谁头上，谁就会在下一轮改行为。</li>
+</ol>
+<p>三问之外加一问，用来判断可持续性：<strong>这件事的还款来源，是不是同一个还在上涨的资产。</strong> 是，就是杠杆；不是，就是支出。</p>
+<h2>三、时间轴</h2>
+<div class="tw"><table>
+<thead><tr><th>年份</th><th>事件</th><th>意义</th></tr></thead>
+<tbody>
+<tr><td>1985–1993</td><td>财政包干</td><td>地方有劲，中央没钱</td></tr>
+<tr><td>1994</td><td>分税制</td><td>财权上收、事权下压，格局定型</td></tr>
+<tr><td>1998</td><td>住房商品化改革</td><td>土地开始有价格，土地财政有了载体</td></tr>
+<tr><td>2003–2014</td><td>建设用地指标向中西部倾斜</td><td>人口往东、指标往西，错配加剧</td></tr>
+<tr><td>2008</td><td>“4 万亿”刺激</td><td>平台融资放开，债务周期起点</td></tr>
+<tr><td>2015</td><td>新预算法实施，省级政府可自发自还</td><td>明债置换暗债，口径分家</td></tr>
+<tr><td>2018</td><td>债务／GDP 258%，外债占 14%</td><td>全书写作时的基准年份</td></tr>
+<tr><td>2021</td><td>土地出让收入达 8.7 万亿峰值</td><td>之后连续下行，2024 年降至 4.87 万亿</td></tr>
+<tr><td>2022</td><td>全国人口开始负增长</td><td>“以人为本”的城市化前提改变</td></tr>
+<tr><td>2024.11</td><td>“6+4+2”化债方案</td><td>隐性债务从 14.3 万亿压向 2.3 万亿（2028 年目标）</td></tr>
+<tr><td>2025.4–5</td><td>中美关税一度升至 125%，后各退 91%</td><td>有效税率仍约 40%，冲突向技术与矿产延伸</td></tr>
+</tbody></table></div>
+<h2>四、延伸</h2>
+<ul>
+<li>周飞舟《以利为利：财政关系与地方政府行为》：把分税制之后的地方行为讲得比这本书更细，也更冷。</li>
+<li>周其仁《城乡中国》：土地制度那一半的另一视角，读完再回看第二章，会知道书里省掉了什么。</li>
+<li>兰小欢 2021 年接受《经济观察报》《南方周末》的访谈：作者自陈边界的地方，往往比正文更诚实。</li>
+<li>财政部历年《全国财政决算》：判定表里那些数字的原始出处，比任何二手引用都可靠。</li>
+</ul></div></section>
+<footer>
+  本文是蒸馏笔记，不是原书替代。判定与证据标注为读者自查入口：<span class="ev e1">硬</span>可查文献或数据，<span class="ev e2">软</span>印象式评论，<span class="ev e3">理</span>作者推理。<br>
+  引文均取自原书，转述处已标"转述"。
+</footer>
+</div>
+<div id="jump">
+  <div class="panel" id="jumpPanel"></div>
+  <div class="row">
+    <button id="btnToc" title="章节目录（Esc 关闭）">目录</button>
+    <button id="btnTop" title="回到顶部">↑</button>
+  </div>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('bar'),
+      jump=document.getElementById('jump'),
+      panel=document.getElementById('jumpPanel'),
+      btnToc=document.getElementById('btnToc'),
+      btnTop=document.getElementById('btnTop'),
+      toc=document.querySelector('nav.toc');
+  var chs=[].slice.call(document.querySelectorAll('.chapter'));
+
+  // 把章节列表搬进浮动面板
+  var src=document.querySelector('nav.toc .tocch');
+  panel.innerHTML='<div class="ph">跳到</div>'+(src?src.innerHTML:'');
+  var links=[].slice.call(panel.querySelectorAll('a'));
+
+  // 章末换章
+  chs.forEach(function(ch,i){
+    function title(k){
+      var h=chs[k]&&chs[k].querySelector('h2');
+      return h?h.textContent.replace(/\s+/g,' ').trim():'';
+    }
+    var d=document.createElement('div');d.className='chnav';
+    d.innerHTML=
+      (i>0?'<a href="#'+chs[i-1].id+'"><span class="k">上一章</span>'+title(i-1)+'</a>':'<span></span>')+
+      (i<chs.length-1?'<a class="nx" href="#'+chs[i+1].id+'"><span class="k">下一章</span>'+title(i+1)+'</a>':'');
+    ch.appendChild(d);
+  });
+
+  // 当前位置
+  var cur=-1;
+  function mark(){
+    var y=window.scrollY+140,n=-1;
+    for(var i=0;i<chs.length;i++){ if(chs[i].offsetTop<=y) n=i; }
+    if(n===cur)return; cur=n;
+    links.forEach(function(a,k){a.classList.toggle('cur',k===n)});
+  }
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/Math.max(1,(h.scrollHeight-h.clientHeight));
+    bar.style.width=(p*100).toFixed(2)+'%';
+    jump.classList.toggle('on',h.scrollTop>520);
+    mark();
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  window.addEventListener('resize',mark);
+
+  btnTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+  btnToc.addEventListener('click',function(e){
+    e.stopPropagation();
+    var opening=!jump.classList.contains('open');
+    jump.classList.toggle('open',opening);
+    if(opening){
+      mark();
+      var c=panel.querySelector('a.cur');
+      if(c&&c.scrollIntoView) c.scrollIntoView({block:'nearest'});
+    }
+  });
+  document.addEventListener('click',function(e){
+    if(jump.classList.contains('open')&&!jump.contains(e.target)) jump.classList.remove('open');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') jump.classList.remove('open');
+  });
+  panel.addEventListener('click',function(e){
+    if(e.target.closest('a')) jump.classList.remove('open');
+  });
+
+  window.addEventListener('beforeprint',function(){
+    document.querySelectorAll('details').forEach(function(d){d.open=true});
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');
+    if(!a)return;
+    var el=document.getElementById(a.getAttribute('href').slice(1));
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "source_file": "D:\\Book\\history&&eco\\东晋门阀政治\\东晋门阀政治 (田余庆).epub",
+  "filename": "东晋门阀政治 (田余庆).epub",
+  "format": "epub",
+  "extraction_method": "ebooklib",
+  "extraction_mode": "text",
+  "file_size_mb": 0.55,
+  "pages": 46,
+  "chars": 253896,
+  "words": 2008,
+  "estimated_tokens": 168774,
+  "estimated_tokens_human": "~168K",
+  "images_dropped": 38,
+  "workdir": "D:\\Book\\history&&eco\\东晋门阀政治\\东晋门阀政治.work",
+  "output_text": "D:\\Book\\history&&eco\\东晋门阀政治\\东晋门阀政治.work\\full_text.txt",
+  "total_sources": 1,
+  "sources": [
+    {
+      "source_file": "D:\\Book\\history&&eco\\东晋门阀政治\\东晋门阀政治 (田余庆).epub",
+      "filename": "东晋门阀政治 (田余庆).epub",
+      "format": "epub",
+      "extraction_method": "ebooklib",
+      "fallback_reason": null,
+      "file_size_mb": 0.55,
+      "sha256": "3b311b13c4a549258ad1e26b69e93e09bc4cccae39831387a11ff9b9ca6a16b5",
+      "pages": 46,
+      "pages_label": "spine_items",
+      "chars": 253653,
+      "words": 2000,
+      "estimated_tokens": 168745,
+      "images_dropped": 38,
+      "chapters_detected": 0,
+      "chapters_method": "none",
+      "chapter_headings_sample": [],
+      "has_toc": false
+    }
+  ],
+  "chapters_detected": 0,
+  "chapters_method": "none",
+  "chapter_headings_sample": [],
+  "has_toc": false
+}
